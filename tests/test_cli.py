@@ -78,7 +78,7 @@ def _write_valid_doc(tmp_path: Path, name: str = "test.md", content: str | None 
 class TestDefaultStatePath:
     def test_with_db_path(self):
         result = _default_state_path("/data/test.db")
-        assert str(result) == "/data/test.db.consensus.json"
+        assert result.as_posix() == "/data/test.db.consensus.json"
 
     def test_with_db_path_json_extension(self):
         result = _default_state_path("my.json")

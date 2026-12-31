@@ -117,11 +117,9 @@ class TestCliStoreRelated:
         rc = cli._cmd_store(args)
         assert rc == 1
 
-    def test_related_empty_db(self, capsys):
-        db = Path("/tmp/nonexistent_related.db")
-        # Ensure it doesn't exist
-        if db.exists():
-            db.unlink()
+    def test_related_empty_db(self, capsys, tmp_path):
+        db = tmp_path / "nonexistent_related.db"
+        assert not db.exists()
         args = _ns(adl_id="x", db=str(db), depth=1)
         rc = cli._cmd_related(args)
         assert rc == 0

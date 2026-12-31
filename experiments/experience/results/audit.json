@@ -1,0 +1,202 @@
+{
+  "attestation_cli": {
+    "failure": {
+      "json": {
+        "exit": 2,
+        "file_changed": true,
+        "reported_appended": true,
+        "stored": 1,
+        "verdict": "refute"
+      },
+      "text": {
+        "exit": 2,
+        "file_changed": true,
+        "reported_appended": null,
+        "stored": 1,
+        "verdict": "refute"
+      }
+    },
+    "success": {
+      "json": {
+        "exit": 0,
+        "file_changed": true,
+        "reported_appended": true,
+        "stored": 1,
+        "verdict": "confirm"
+      },
+      "text": {
+        "exit": 0,
+        "file_changed": true,
+        "reported_appended": null,
+        "stored": 1,
+        "verdict": "confirm"
+      }
+    }
+  },
+  "current": {
+    "actor_accuracy_needs_observed_results": true,
+    "archive_preserves_business_state": true,
+    "archived_history_and_prefix_complete": true,
+    "default_archive_unique": true,
+    "draft_and_rejected_action_never_count_as_validation": true,
+    "explicit_ground_truth_separates_contexts": true,
+    "json_receipts_match_persistence": true,
+    "merge_keeps_both_inputs": true,
+    "pending_reviews_do_not_count": true,
+    "prior_profiles_survive_fresh_writer": true,
+    "projected_correction": true,
+    "recover_routes_from_trials": true,
+    "repeated_save_and_archive_exactly_once": true,
+    "same_feedback_idempotent": true,
+    "same_instant_same_view": true,
+    "signed_reviews_survive": true,
+    "task_replay_with_rework": true,
+    "warm_roundtrip": true
+  },
+  "default_archive": {
+    "archive_records": 1,
+    "at_t6": {
+      "confidence": 0.95,
+      "status": "validated",
+      "validators": [
+        "reviewer"
+      ]
+    },
+    "before_count": 100001,
+    "before_view": {
+      "confidence": 0.95,
+      "status": "validated",
+      "validators": [
+        "reviewer"
+      ]
+    },
+    "default_threshold": 100000,
+    "duplicates": 0,
+    "first_save": 10,
+    "full_integrity": true,
+    "history_count": 100002,
+    "restored_count": 100002,
+    "restored_view": {
+      "confidence": 0.95,
+      "status": "validated",
+      "validators": [
+        "reviewer"
+      ]
+    },
+    "stored_doc": {
+      "confidence": 0.95,
+      "status": "validated",
+      "validators": [
+        "reviewer"
+      ]
+    }
+  },
+  "original": {
+    "actor_accuracy_needs_observed_results": false,
+    "archive_preserves_business_state": false,
+    "archived_history_and_prefix_complete": false,
+    "default_archive_unique": false,
+    "draft_and_rejected_action_never_count_as_validation": false,
+    "explicit_ground_truth_separates_contexts": true,
+    "json_receipts_match_persistence": false,
+    "merge_keeps_both_inputs": false,
+    "pending_reviews_do_not_count": false,
+    "prior_profiles_survive_fresh_writer": false,
+    "projected_correction": true,
+    "recover_routes_from_trials": true,
+    "repeated_save_and_archive_exactly_once": false,
+    "same_feedback_idempotent": false,
+    "same_instant_same_view": false,
+    "signed_reviews_survive": false,
+    "task_replay_with_rework": true,
+    "warm_roundtrip": true
+  },
+  "prior_routes": {
+    "constant_weight_vectors_used_by_routes": 2,
+    "correction_counterexample": {
+      "corrected_masks": [
+        254,
+        0
+      ],
+      "identical_before_trial_and_book": true,
+      "identical_relabelled_book": true,
+      "new_label": 1,
+      "old_label": 4,
+      "original_masks": [
+        0,
+        0
+      ]
+    },
+    "distinct_books_in_all_releases": 27,
+    "distinct_books_required_by_portable": 6,
+    "distinct_weight_and_book_pairs": 20,
+    "distinct_weight_vectors": 17,
+    "matching_cells": 960,
+    "matching_routes": 32,
+    "matching_switch_pairs": 8,
+    "selected_routes": 32,
+    "sources": {
+      "panel": {
+        "book_refs": 9,
+        "events": 49,
+        "fits": 40,
+        "snapshots": 8
+      },
+      "primary": {
+        "book_refs": 27,
+        "events": 63,
+        "fits": 38,
+        "snapshots": 24
+      }
+    },
+    "switch_pairs": 8,
+    "total_cells": 960,
+    "verified_in_portable": 6
+  },
+  "repeat_feedback": {
+    "fresh_replay": 0.35,
+    "once": 0.35,
+    "prior": 0.5,
+    "twice": 0.35,
+    "updates": [
+      1,
+      0
+    ]
+  },
+  "signed_reviews": {
+    "cold": {
+      "after_integrity": true,
+      "after_proofs_present": 4,
+      "before_integrity": true,
+      "before_valid_proofs": 4,
+      "issues": {},
+      "reviews_after": 4,
+      "same_review_ids": true
+    },
+    "warm": {
+      "after_integrity": true,
+      "after_proofs_present": 4,
+      "before_integrity": true,
+      "before_valid_proofs": 4,
+      "issues": {},
+      "reviews_after": 4,
+      "same_review_ids": true
+    }
+  },
+  "unobserved_claims": [
+    {
+      "after_deprecate": 0.5,
+      "after_eight": 0.5,
+      "before": 0.5,
+      "observed_outcomes": 0,
+      "reported": 0.6
+    },
+    {
+      "after_deprecate": 0.5,
+      "after_eight": 0.5,
+      "before": 0.5,
+      "observed_outcomes": 0,
+      "reported": 0.95
+    }
+  ]
+}

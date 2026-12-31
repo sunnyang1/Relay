@@ -1,0 +1,810 @@
+{
+  "A_initial_hits": 2258,
+  "automatic_activation": false,
+  "first_total_C_feedback": {
+    "A_only": null,
+    "facts": 300,
+    "local": null,
+    "no_prior_scores": 300,
+    "raw": null,
+    "revised": null,
+    "simple": 300
+  },
+  "kind": "retrospective",
+  "money_and_maintenance_costs_known": false,
+  "new_model_calls": 0,
+  "original": "5a73d5e070d349c12028ed0b5c2060c4e5a314823f51079aa8a0609df0151eb5",
+  "original_training_receipts": {
+    "feedback-q3": {
+      "cached": 45371,
+      "calls": 1200,
+      "input": 75903,
+      "output": 1200,
+      "seconds": 175.001
+    },
+    "next-smol": {
+      "cached": 35756,
+      "calls": 600,
+      "input": 49565,
+      "output": 600,
+      "seconds": 218.889
+    },
+    "source-coder": {
+      "cached": 141401,
+      "calls": 2400,
+      "input": 192253,
+      "output": 2400,
+      "seconds": 1410.368
+    }
+  },
+  "panels": {
+    "B/2": {
+      "budget": 600,
+      "current_labels": {
+        "A_only": 0,
+        "facts": 600,
+        "local": 600,
+        "no_prior_scores": 600,
+        "raw": 0,
+        "revised": 600,
+        "simple": 600
+      },
+      "disposition": "review",
+      "head": "f2a9dd8ccb5ffc8b2490fa2e784c12c6b3a114cc2f4eb338ca264673dc7ece0c",
+      "historical_labels": {
+        "A_only": 2400,
+        "facts": 2400,
+        "local": 0,
+        "no_prior_scores": 2400,
+        "raw": 0,
+        "revised": 2400,
+        "simple": 2400
+      },
+      "hits": {
+        "A_only": 1828,
+        "facts": 2217,
+        "local": 1842,
+        "no_prior_scores": 2203,
+        "raw": 615,
+        "revised": 2202,
+        "simple": 2060
+      },
+      "n": 2400,
+      "net": null,
+      "panel": "46b91471cf3980de30fdde123d6bafa7b42caee45730c76ec25a3cbe460376a3",
+      "revised_minus": {
+        "A_only": {
+          "broken": 35,
+          "by_history": [
+            200,
+            174
+          ],
+          "change": 374,
+          "fixed": 409,
+          "if_regression_costs_2": 339,
+          "if_regression_costs_5": 234,
+          "paired_interval_pp": {
+            "delta": 15.583333,
+            "drop_max": 17.12963,
+            "drop_min": 13.148148,
+            "high": 23.583333,
+            "low": 8.291667
+          }
+        },
+        "facts": {
+          "broken": 32,
+          "by_history": [
+            -1,
+            -14
+          ],
+          "change": -15,
+          "fixed": 17,
+          "if_regression_costs_2": -47,
+          "if_regression_costs_5": -143,
+          "paired_interval_pp": {
+            "delta": -0.625,
+            "drop_max": -0.277778,
+            "drop_min": -0.787037,
+            "high": 0.083333,
+            "low": -1.5
+          }
+        },
+        "local": {
+          "broken": 50,
+          "by_history": [
+            160,
+            200
+          ],
+          "change": 360,
+          "fixed": 410,
+          "if_regression_costs_2": 310,
+          "if_regression_costs_5": 160,
+          "paired_interval_pp": {
+            "delta": 15.0,
+            "drop_max": 15.740741,
+            "drop_min": 13.842593,
+            "high": 18.375,
+            "low": 11.833333
+          }
+        },
+        "no_prior_scores": {
+          "broken": 14,
+          "by_history": [
+            2,
+            -3
+          ],
+          "change": -1,
+          "fixed": 13,
+          "if_regression_costs_2": -15,
+          "if_regression_costs_5": -57,
+          "paired_interval_pp": {
+            "delta": -0.041667,
+            "drop_max": 0.092593,
+            "drop_min": -0.277778,
+            "high": 0.541667,
+            "low": -0.541667
+          }
+        },
+        "raw": {
+          "broken": 32,
+          "by_history": [
+            803,
+            784
+          ],
+          "change": 1587,
+          "fixed": 1619,
+          "if_regression_costs_2": 1555,
+          "if_regression_costs_5": 1459,
+          "paired_interval_pp": {
+            "delta": 66.125,
+            "drop_max": 66.759259,
+            "drop_min": 65.648148,
+            "high": 67.833333,
+            "low": 64.208333
+          }
+        },
+        "simple": {
+          "broken": 32,
+          "by_history": [
+            84,
+            58
+          ],
+          "change": 142,
+          "fixed": 174,
+          "if_regression_costs_2": 110,
+          "if_regression_costs_5": 14,
+          "paired_interval_pp": {
+            "delta": 5.916667,
+            "drop_max": 6.25,
+            "drop_min": 5.185185,
+            "high": 7.75,
+            "low": 4.458333
+          }
+        }
+      }
+    },
+    "C/0": {
+      "budget": 0,
+      "current_labels": {
+        "A_only": 0,
+        "B_only": 0,
+        "facts": 0,
+        "facts_with_A_weights": 0,
+        "no_prior_scores": 0,
+        "raw": 0,
+        "revised": 0,
+        "simple": 0
+      },
+      "disposition": "review",
+      "head": "96edd7bbcfc75982db07a8be4cb641bc1f58e04022f33d11b9386ef6a53c08b6",
+      "historical_labels": {
+        "A_only": 2400,
+        "B_only": 1200,
+        "facts": 3600,
+        "facts_with_A_weights": 3600,
+        "no_prior_scores": 3600,
+        "raw": 0,
+        "revised": 3600,
+        "simple": 3600
+      },
+      "hits": {
+        "A_only": 2168,
+        "B_only": 2085,
+        "facts": 2230,
+        "facts_with_A_weights": 2194,
+        "no_prior_scores": 2231,
+        "raw": 633,
+        "revised": 2229,
+        "simple": 2230
+      },
+      "n": 2400,
+      "net": null,
+      "panel": "d39bcc75971b339549a7d8d3f278f068127fa0ce63b841d1941759ac7dd957ba",
+      "revised_minus": {
+        "A_only": {
+          "broken": 43,
+          "by_history": [
+            27,
+            34
+          ],
+          "change": 61,
+          "fixed": 104,
+          "if_regression_costs_2": 18,
+          "if_regression_costs_5": -111,
+          "paired_interval_pp": {
+            "delta": 2.541667,
+            "drop_max": 2.962963,
+            "drop_min": 2.037037,
+            "high": 4.291667,
+            "low": 0.958333
+          }
+        },
+        "B_only": {
+          "broken": 36,
+          "by_history": [
+            66,
+            78
+          ],
+          "change": 144,
+          "fixed": 180,
+          "if_regression_costs_2": 108,
+          "if_regression_costs_5": 0,
+          "paired_interval_pp": {
+            "delta": 6.0,
+            "drop_max": 6.574074,
+            "drop_min": 5.37037,
+            "high": 7.916667,
+            "low": 4.041667
+          }
+        },
+        "facts": {
+          "broken": 5,
+          "by_history": [
+            0,
+            -1
+          ],
+          "change": -1,
+          "fixed": 4,
+          "if_regression_costs_2": -6,
+          "if_regression_costs_5": -21,
+          "paired_interval_pp": {
+            "delta": -0.041667,
+            "drop_max": 0.0,
+            "drop_min": -0.138889,
+            "high": 0.208333,
+            "low": -0.25
+          }
+        },
+        "facts_with_A_weights": {
+          "broken": 26,
+          "by_history": [
+            6,
+            29
+          ],
+          "change": 35,
+          "fixed": 61,
+          "if_regression_costs_2": 9,
+          "if_regression_costs_5": -69,
+          "paired_interval_pp": {
+            "delta": 1.458333,
+            "drop_max": 1.666667,
+            "drop_min": 0.87963,
+            "high": 2.833333,
+            "low": 0.333333
+          }
+        },
+        "no_prior_scores": {
+          "broken": 4,
+          "by_history": [
+            0,
+            -2
+          ],
+          "change": -2,
+          "fixed": 2,
+          "if_regression_costs_2": -6,
+          "if_regression_costs_5": -18,
+          "paired_interval_pp": {
+            "delta": -0.083333,
+            "drop_max": -0.046296,
+            "drop_min": -0.138889,
+            "high": 0.083333,
+            "low": -0.25
+          }
+        },
+        "raw": {
+          "broken": 38,
+          "by_history": [
+            786,
+            810
+          ],
+          "change": 1596,
+          "fixed": 1634,
+          "if_regression_costs_2": 1558,
+          "if_regression_costs_5": 1444,
+          "paired_interval_pp": {
+            "delta": 66.5,
+            "drop_max": 67.083333,
+            "drop_min": 65.972222,
+            "high": 68.541667,
+            "low": 64.458333
+          }
+        },
+        "simple": {
+          "broken": 17,
+          "by_history": [
+            -1,
+            0
+          ],
+          "change": -1,
+          "fixed": 16,
+          "if_regression_costs_2": -18,
+          "if_regression_costs_5": -69,
+          "paired_interval_pp": {
+            "delta": -0.041667,
+            "drop_max": 0.231481,
+            "drop_min": -0.138889,
+            "high": 0.458333,
+            "low": -0.666667
+          }
+        }
+      }
+    },
+    "C/1": {
+      "budget": 300,
+      "current_labels": {
+        "A_only": 300,
+        "facts": 300,
+        "local": 300,
+        "no_prior_scores": 300,
+        "raw": 0,
+        "revised": 300,
+        "simple": 300
+      },
+      "disposition": "review",
+      "head": "86b500c745756fd82ac36e0514f2553228ef4fb8212a3e1a1835939e1773685f",
+      "historical_labels": {
+        "A_only": 2400,
+        "facts": 3600,
+        "local": 0,
+        "no_prior_scores": 3600,
+        "raw": 0,
+        "revised": 3600,
+        "simple": 3600
+      },
+      "hits": {
+        "A_only": 2196,
+        "facts": 2240,
+        "local": 1638,
+        "no_prior_scores": 2242,
+        "raw": 633,
+        "revised": 2199,
+        "simple": 2243
+      },
+      "n": 2400,
+      "net": null,
+      "panel": "21c0b9ab330961918d9d6411cd7b108162b746acf19607fd26342eaedcbe0173",
+      "revised_minus": {
+        "A_only": {
+          "broken": 62,
+          "by_history": [
+            2,
+            1
+          ],
+          "change": 3,
+          "fixed": 65,
+          "if_regression_costs_2": -59,
+          "if_regression_costs_5": -245,
+          "paired_interval_pp": {
+            "delta": 0.125,
+            "drop_max": 0.87963,
+            "drop_min": -0.138889,
+            "high": 1.666667,
+            "low": -1.791667
+          }
+        },
+        "facts": {
+          "broken": 57,
+          "by_history": [
+            -27,
+            -14
+          ],
+          "change": -41,
+          "fixed": 16,
+          "if_regression_costs_2": -98,
+          "if_regression_costs_5": -269,
+          "paired_interval_pp": {
+            "delta": -1.708333,
+            "drop_max": -1.527778,
+            "drop_min": -1.898148,
+            "high": -1.041667,
+            "low": -2.375
+          }
+        },
+        "local": {
+          "broken": 50,
+          "by_history": [
+            278,
+            283
+          ],
+          "change": 561,
+          "fixed": 611,
+          "if_regression_costs_2": 511,
+          "if_regression_costs_5": 361,
+          "paired_interval_pp": {
+            "delta": 23.375,
+            "drop_max": 24.212963,
+            "drop_min": 22.5,
+            "high": 26.208333,
+            "low": 20.625
+          }
+        },
+        "no_prior_scores": {
+          "broken": 56,
+          "by_history": [
+            -29,
+            -14
+          ],
+          "change": -43,
+          "fixed": 13,
+          "if_regression_costs_2": -99,
+          "if_regression_costs_5": -267,
+          "paired_interval_pp": {
+            "delta": -1.791667,
+            "drop_max": -1.574074,
+            "drop_min": -1.990741,
+            "high": -1.083333,
+            "low": -2.458333
+          }
+        },
+        "raw": {
+          "broken": 29,
+          "by_history": [
+            760,
+            806
+          ],
+          "change": 1566,
+          "fixed": 1595,
+          "if_regression_costs_2": 1537,
+          "if_regression_costs_5": 1450,
+          "paired_interval_pp": {
+            "delta": 65.25,
+            "drop_max": 65.833333,
+            "drop_min": 64.583333,
+            "high": 67.541667,
+            "low": 63.125
+          }
+        },
+        "simple": {
+          "broken": 60,
+          "by_history": [
+            -30,
+            -14
+          ],
+          "change": -44,
+          "fixed": 16,
+          "if_regression_costs_2": -104,
+          "if_regression_costs_5": -284,
+          "paired_interval_pp": {
+            "delta": -1.833333,
+            "drop_max": -1.527778,
+            "drop_min": -2.222222,
+            "high": -0.708333,
+            "low": -2.875
+          }
+        }
+      }
+    },
+    "C/2": {
+      "budget": 600,
+      "current_labels": {
+        "A_only": 600,
+        "facts": 600,
+        "local": 600,
+        "no_prior_scores": 600,
+        "raw": 0,
+        "revised": 600,
+        "simple": 600
+      },
+      "disposition": "review",
+      "head": "9f9182611aae6ecb24723d9388b8ff5b426ad26874444603772d61d7b4ab7cba",
+      "historical_labels": {
+        "A_only": 2400,
+        "facts": 3600,
+        "local": 0,
+        "no_prior_scores": 3600,
+        "raw": 0,
+        "revised": 3600,
+        "simple": 3600
+      },
+      "hits": {
+        "A_only": 2196,
+        "facts": 2245,
+        "local": 1868,
+        "no_prior_scores": 2240,
+        "raw": 633,
+        "revised": 2219,
+        "simple": 2250
+      },
+      "n": 2400,
+      "net": null,
+      "panel": "b879a27b14638a8f7fbdf47948a0af193f52cfa8f213c03ead922cdd1b71ce40",
+      "revised_minus": {
+        "A_only": {
+          "broken": 45,
+          "by_history": [
+            16,
+            7
+          ],
+          "change": 23,
+          "fixed": 68,
+          "if_regression_costs_2": -22,
+          "if_regression_costs_5": -157,
+          "paired_interval_pp": {
+            "delta": 0.958333,
+            "drop_max": 1.342593,
+            "drop_min": 0.740741,
+            "high": 1.875,
+            "low": -0.041667
+          }
+        },
+        "facts": {
+          "broken": 41,
+          "by_history": [
+            -8,
+            -18
+          ],
+          "change": -26,
+          "fixed": 15,
+          "if_regression_costs_2": -67,
+          "if_regression_costs_5": -190,
+          "paired_interval_pp": {
+            "delta": -1.083333,
+            "drop_max": -0.972222,
+            "drop_min": -1.296296,
+            "high": -0.416667,
+            "low": -1.708333
+          }
+        },
+        "local": {
+          "broken": 48,
+          "by_history": [
+            188,
+            163
+          ],
+          "change": 351,
+          "fixed": 399,
+          "if_regression_costs_2": 303,
+          "if_regression_costs_5": 159,
+          "paired_interval_pp": {
+            "delta": 14.625,
+            "drop_max": 15.0,
+            "drop_min": 13.981481,
+            "high": 16.625,
+            "low": 12.791667
+          }
+        },
+        "no_prior_scores": {
+          "broken": 34,
+          "by_history": [
+            -5,
+            -16
+          ],
+          "change": -21,
+          "fixed": 13,
+          "if_regression_costs_2": -55,
+          "if_regression_costs_5": -157,
+          "paired_interval_pp": {
+            "delta": -0.875,
+            "drop_max": -0.740741,
+            "drop_min": -1.064815,
+            "high": -0.291667,
+            "low": -1.458333
+          }
+        },
+        "raw": {
+          "broken": 28,
+          "by_history": [
+            782,
+            804
+          ],
+          "change": 1586,
+          "fixed": 1614,
+          "if_regression_costs_2": 1558,
+          "if_regression_costs_5": 1474,
+          "paired_interval_pp": {
+            "delta": 66.083333,
+            "drop_max": 66.527778,
+            "drop_min": 65.462963,
+            "high": 68.083333,
+            "low": 64.208333
+          }
+        },
+        "simple": {
+          "broken": 38,
+          "by_history": [
+            -11,
+            -20
+          ],
+          "change": -31,
+          "fixed": 7,
+          "if_regression_costs_2": -69,
+          "if_regression_costs_5": -183,
+          "paired_interval_pp": {
+            "delta": -1.291667,
+            "drop_max": -1.064815,
+            "drop_min": -1.481481,
+            "high": -0.541667,
+            "low": -2.125
+          }
+        }
+      }
+    },
+    "restore/0": {
+      "budget": 0,
+      "current_labels": {
+        "A_only": 0,
+        "B_only": 0,
+        "facts": 0,
+        "facts_with_A_weights": 0,
+        "no_prior_scores": 0,
+        "raw": 0,
+        "revised": 0,
+        "simple": 0
+      },
+      "disposition": "review",
+      "head": "0e4f5526e0006345b3409f97814cd6b2e94a0a311e1d8e7089c65f1da92975b7",
+      "historical_labels": {
+        "A_only": 2400,
+        "B_only": 1200,
+        "facts": 3600,
+        "facts_with_A_weights": 3600,
+        "no_prior_scores": 3600,
+        "raw": 0,
+        "revised": 3600,
+        "simple": 3600
+      },
+      "hits": {
+        "A_only": 2258,
+        "B_only": 2113,
+        "facts": 2230,
+        "facts_with_A_weights": 2271,
+        "no_prior_scores": 2241,
+        "raw": 2027,
+        "revised": 2248,
+        "simple": 2287
+      },
+      "n": 2400,
+      "net": null,
+      "panel": "20ab429dea04be2cf83350bfc3c0f6576f71d20e36fc97bce02428fb6e82dec8",
+      "revised_minus": {
+        "A_only": {
+          "broken": 57,
+          "by_history": [
+            -8,
+            -2
+          ],
+          "change": -10,
+          "fixed": 47,
+          "if_regression_costs_2": -67,
+          "if_regression_costs_5": -238,
+          "paired_interval_pp": {
+            "delta": -0.416667,
+            "drop_max": 0.0,
+            "drop_min": -0.787037,
+            "high": 0.75,
+            "low": -1.583333
+          }
+        },
+        "B_only": {
+          "broken": 36,
+          "by_history": [
+            73,
+            62
+          ],
+          "change": 135,
+          "fixed": 171,
+          "if_regression_costs_2": 99,
+          "if_regression_costs_5": -9,
+          "paired_interval_pp": {
+            "delta": 5.625,
+            "drop_max": 6.296296,
+            "drop_min": 4.907407,
+            "high": 7.833333,
+            "low": 3.416667
+          }
+        },
+        "facts": {
+          "broken": 5,
+          "by_history": [
+            12,
+            6
+          ],
+          "change": 18,
+          "fixed": 23,
+          "if_regression_costs_2": 13,
+          "if_regression_costs_5": -2,
+          "paired_interval_pp": {
+            "delta": 0.75,
+            "drop_max": 0.833333,
+            "drop_min": 0.648148,
+            "high": 1.125,
+            "low": 0.375
+          }
+        },
+        "facts_with_A_weights": {
+          "broken": 53,
+          "by_history": [
+            -13,
+            -10
+          ],
+          "change": -23,
+          "fixed": 30,
+          "if_regression_costs_2": -76,
+          "if_regression_costs_5": -235,
+          "paired_interval_pp": {
+            "delta": -0.958333,
+            "drop_max": -0.648148,
+            "drop_min": -1.203704,
+            "high": -0.083333,
+            "low": -1.875
+          }
+        },
+        "no_prior_scores": {
+          "broken": 6,
+          "by_history": [
+            2,
+            5
+          ],
+          "change": 7,
+          "fixed": 13,
+          "if_regression_costs_2": 1,
+          "if_regression_costs_5": -17,
+          "paired_interval_pp": {
+            "delta": 0.291667,
+            "drop_max": 0.416667,
+            "drop_min": 0.185185,
+            "high": 0.666667,
+            "low": -0.083333
+          }
+        },
+        "raw": {
+          "broken": 75,
+          "by_history": [
+            126,
+            95
+          ],
+          "change": 221,
+          "fixed": 296,
+          "if_regression_costs_2": 146,
+          "if_regression_costs_5": -79,
+          "paired_interval_pp": {
+            "delta": 9.208333,
+            "drop_max": 9.722222,
+            "drop_min": 8.240741,
+            "high": 12.083333,
+            "low": 6.75
+          }
+        },
+        "simple": {
+          "broken": 51,
+          "by_history": [
+            -12,
+            -27
+          ],
+          "change": -39,
+          "fixed": 12,
+          "if_regression_costs_2": -90,
+          "if_regression_costs_5": -243,
+          "paired_interval_pp": {
+            "delta": -1.625,
+            "drop_max": -1.157407,
+            "drop_min": -1.759259,
+            "high": -0.833333,
+            "low": -2.708333
+          }
+        }
+      }
+    }
+  },
+  "target_hits": 2234
+}

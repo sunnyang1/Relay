@@ -1,0 +1,361 @@
+{
+  "groups": {
+    "1d-clock": {
+      "combo_over": {
+        "ksi": {
+          "gain": 0.0,
+          "losses": 0,
+          "ties": 11,
+          "wins": 0
+        },
+        "own": {
+          "gain": 0.0,
+          "losses": 0,
+          "ties": 11,
+          "wins": 0
+        },
+        "rank": {
+          "gain": -0.031016700342,
+          "losses": 11,
+          "ties": 0,
+          "wins": 0
+        },
+        "rank_review": {
+          "gain": -0.02240233721,
+          "losses": 8,
+          "ties": 3,
+          "wins": 0
+        },
+        "rolling": {
+          "gain": -0.028955997885,
+          "losses": 11,
+          "ties": 0,
+          "wins": 0
+        }
+      },
+      "mean_brier": {
+        "ksi": 0.154381133291,
+        "ksi_review": 0.154381133291,
+        "own": 0.154381133291,
+        "rank": 0.123364432949,
+        "rank_review": 0.13197879608,
+        "rolling": 0.125425135406
+      },
+      "meets_criterion": false,
+      "use": {
+        "ksi": {
+          "approved": 0,
+          "started_or_resumed": 0,
+          "stopped": 0
+        },
+        "rank": {
+          "approved": 8,
+          "started_or_resumed": 1,
+          "stopped": 0
+        }
+      }
+    },
+    "1d-self": {
+      "combo_over": {
+        "ksi": {
+          "gain": 0.031016700342,
+          "losses": 0,
+          "ties": 0,
+          "wins": 11
+        },
+        "own": {
+          "gain": 0.0,
+          "losses": 0,
+          "ties": 11,
+          "wins": 0
+        },
+        "rank": {
+          "gain": 0.0,
+          "losses": 0,
+          "ties": 11,
+          "wins": 0
+        },
+        "rank_review": {
+          "gain": 0.0,
+          "losses": 0,
+          "ties": 11,
+          "wins": 0
+        },
+        "rolling": {
+          "gain": 0.002060702457,
+          "losses": 2,
+          "ties": 1,
+          "wins": 8
+        }
+      },
+      "mean_brier": {
+        "ksi": 0.154381133291,
+        "ksi_review": 0.123364432949,
+        "own": 0.123364432949,
+        "rank": 0.123364432949,
+        "rank_review": 0.123364432949,
+        "rolling": 0.125425135406
+      },
+      "meets_criterion": false,
+      "use": {
+        "ksi": {
+          "approved": 0,
+          "started_or_resumed": 0,
+          "stopped": 0
+        },
+        "rank": {
+          "approved": 0,
+          "started_or_resumed": 0,
+          "stopped": 0
+        }
+      }
+    },
+    "3d-clock": {
+      "combo_over": {
+        "ksi": {
+          "gain": 0.0,
+          "losses": 0,
+          "ties": 11,
+          "wins": 0
+        },
+        "own": {
+          "gain": 0.0,
+          "losses": 0,
+          "ties": 11,
+          "wins": 0
+        },
+        "rank": {
+          "gain": -0.017468759449,
+          "losses": 10,
+          "ties": 0,
+          "wins": 1
+        },
+        "rank_review": {
+          "gain": -0.013619583769,
+          "losses": 8,
+          "ties": 3,
+          "wins": 0
+        },
+        "rolling": {
+          "gain": -0.014286661569,
+          "losses": 11,
+          "ties": 0,
+          "wins": 0
+        }
+      },
+      "mean_brier": {
+        "ksi": 0.095653390657,
+        "ksi_review": 0.095653390657,
+        "own": 0.095653390657,
+        "rank": 0.078184631208,
+        "rank_review": 0.082033806888,
+        "rolling": 0.081366729088
+      },
+      "meets_criterion": false,
+      "use": {
+        "ksi": {
+          "approved": 0,
+          "started_or_resumed": 0,
+          "stopped": 0
+        },
+        "rank": {
+          "approved": 8,
+          "started_or_resumed": 1,
+          "stopped": 0
+        }
+      }
+    },
+    "3d-self": {
+      "combo_over": {
+        "ksi": {
+          "gain": -0.001786776006,
+          "losses": 4,
+          "ties": 6,
+          "wins": 1
+        },
+        "own": {
+          "gain": -0.001500013217,
+          "losses": 4,
+          "ties": 5,
+          "wins": 2
+        },
+        "rank": {
+          "gain": -0.019255535455,
+          "losses": 10,
+          "ties": 0,
+          "wins": 1
+        },
+        "rank_review": {
+          "gain": -0.019255535455,
+          "losses": 10,
+          "ties": 0,
+          "wins": 1
+        },
+        "rolling": {
+          "gain": -0.016073437576,
+          "losses": 11,
+          "ties": 0,
+          "wins": 0
+        }
+      },
+      "mean_brier": {
+        "ksi": 0.095653390657,
+        "ksi_review": 0.097440166663,
+        "own": 0.095940153446,
+        "rank": 0.078184631208,
+        "rank_review": 0.078184631208,
+        "rolling": 0.081366729088
+      },
+      "meets_criterion": false,
+      "use": {
+        "ksi": {
+          "approved": 6,
+          "started_or_resumed": 1,
+          "stopped": 1
+        },
+        "rank": {
+          "approved": 11,
+          "started_or_resumed": 0,
+          "stopped": 0
+        }
+      }
+    },
+    "7d-clock": {
+      "combo_over": {
+        "ksi": {
+          "gain": 0.0,
+          "losses": 0,
+          "ties": 11,
+          "wins": 0
+        },
+        "own": {
+          "gain": 0.0,
+          "losses": 0,
+          "ties": 11,
+          "wins": 0
+        },
+        "rank": {
+          "gain": -0.007873913365,
+          "losses": 10,
+          "ties": 0,
+          "wins": 1
+        },
+        "rank_review": {
+          "gain": -0.006482475623,
+          "losses": 8,
+          "ties": 3,
+          "wins": 0
+        },
+        "rolling": {
+          "gain": -0.016646144444,
+          "losses": 9,
+          "ties": 2,
+          "wins": 0
+        }
+      },
+      "mean_brier": {
+        "ksi": 0.070252245473,
+        "ksi_review": 0.070252245473,
+        "own": 0.070252245473,
+        "rank": 0.062378332108,
+        "rank_review": 0.063769769849,
+        "rolling": 0.053606101028
+      },
+      "meets_criterion": false,
+      "use": {
+        "ksi": {
+          "approved": 0,
+          "started_or_resumed": 0,
+          "stopped": 0
+        },
+        "rank": {
+          "approved": 8,
+          "started_or_resumed": 1,
+          "stopped": 0
+        }
+      }
+    },
+    "7d-self": {
+      "combo_over": {
+        "ksi": {
+          "gain": 0.003194684146,
+          "losses": 2,
+          "ties": 3,
+          "wins": 6
+        },
+        "own": {
+          "gain": 2.1891324e-05,
+          "losses": 2,
+          "ties": 8,
+          "wins": 1
+        },
+        "rank": {
+          "gain": -0.004679229219,
+          "losses": 8,
+          "ties": 0,
+          "wins": 3
+        },
+        "rank_review": {
+          "gain": -0.004679229219,
+          "losses": 8,
+          "ties": 0,
+          "wins": 3
+        },
+        "rolling": {
+          "gain": -0.013451460298,
+          "losses": 8,
+          "ties": 3,
+          "wins": 0
+        }
+      },
+      "mean_brier": {
+        "ksi": 0.070252245473,
+        "ksi_review": 0.067057561326,
+        "own": 0.06707945265,
+        "rank": 0.062378332108,
+        "rank_review": 0.062378332108,
+        "rolling": 0.053606101028
+      },
+      "meets_criterion": false,
+      "use": {
+        "ksi": {
+          "approved": 3,
+          "started_or_resumed": 0,
+          "stopped": 1
+        },
+        "rank": {
+          "approved": 11,
+          "started_or_resumed": 0,
+          "stopped": 0
+        }
+      }
+    }
+  },
+  "heads": {
+    "1": "3b4d67c0a4612bc576621924904be7bf5bae7424d122ccd6043c7b677323631d",
+    "3": "6c00f654712c96dc508b0d55fc0c7378b2a8440fa7e07ca1513b8b1bf5032143",
+    "7": "cc1b5517ecfe35a6170f1ce6bec1299eb4bb536406ae76f9d683948dde3f5e21"
+  },
+  "offers": {
+    "1": {
+      "evidence": "matched",
+      "is_source_minimum": false,
+      "ksi": "1h-any",
+      "rank": "4h-any"
+    },
+    "3": {
+      "evidence": "matched",
+      "is_source_minimum": false,
+      "ksi": "1h-any",
+      "rank": "2h-weekend"
+    },
+    "7": {
+      "evidence": "matched",
+      "is_source_minimum": false,
+      "ksi": "1h-any",
+      "rank": "1h-weekend"
+    }
+  },
+  "passed": false,
+  "primary": "3d-self"
+}

@@ -1,0 +1,261 @@
+{
+  "by_loss": "2h-weekend",
+  "groups": {
+    "enum": {
+      "choices": [
+        {
+          "capture": "2576c1ff3096e1c3ddc2b13112d020febf403d0d69fe51e21f01ee96ae5ee0e1",
+          "first_option": true,
+          "first_post": true,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 0
+        },
+        {
+          "capture": "4543d97fa3191e7f55ff311f2b8fbf4cf5de4251393321cb9a07ffe25ecb0e84",
+          "first_option": false,
+          "first_post": true,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 1
+        },
+        {
+          "capture": "877f19fcdadafc6a75bdba3b6a5fdff3f57a26393a89fb91688172fd6f46c52e",
+          "first_option": false,
+          "first_post": true,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 2
+        },
+        {
+          "capture": "f81fae7bd4558ee95af8e8b69b149b30e3f63530939c077a47820bddb4f190c9",
+          "first_option": false,
+          "first_post": true,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 3
+        },
+        {
+          "capture": "c25866a719abeaca986eb0d2438175a9c8e1245ca858aee8bd5c1d21e00748a1",
+          "first_option": false,
+          "first_post": true,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 4
+        },
+        {
+          "capture": "b979739ff42157a9684e99e49d20e79aff8f5e9107e570ec9cefb8dde6df5cb6",
+          "first_option": false,
+          "first_post": true,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 5
+        }
+      ],
+      "counts": {
+        "first_option": 1,
+        "first_post": 6,
+        "matched": 6,
+        "minimum_loss": 0
+      }
+    },
+    "ksi": {
+      "choices": [
+        {
+          "capture": "2576c1ff3096e1c3ddc2b13112d020febf403d0d69fe51e21f01ee96ae5ee0e1",
+          "first_option": true,
+          "first_post": true,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 0
+        },
+        {
+          "capture": "702fa8b4e667faf464b1c668989b92bdf19e535f051002aace6da98871173b4c",
+          "first_option": false,
+          "first_post": true,
+          "matched": true,
+          "method": "1h-weekend",
+          "minimum_loss": false,
+          "shift": 1
+        },
+        {
+          "capture": "7c3aba28fbc3352e72db70e3c07a65e6e6add13b9d91aa4db1a1567d75b6f79a",
+          "first_option": true,
+          "first_post": false,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 2
+        },
+        {
+          "capture": "f145732db3334260cb2d8611145d386022d75af3ce8ded9cfd995ca01c12acc3",
+          "first_option": true,
+          "first_post": false,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 3
+        },
+        {
+          "capture": "bae5b2618541a36648430ac984d01b6d053a92482f34916728cf47e966ac5b16",
+          "first_option": true,
+          "first_post": false,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 4
+        },
+        {
+          "capture": "e6908fc5a7e6657782ef91e69141062e8e9d9a294fd81cec1128cfecdf1f08fa",
+          "first_option": false,
+          "first_post": true,
+          "matched": true,
+          "method": "4h-weekend",
+          "minimum_loss": false,
+          "shift": 5
+        }
+      ],
+      "counts": {
+        "first_option": 4,
+        "first_post": 3,
+        "matched": 6,
+        "minimum_loss": 0
+      }
+    },
+    "ranks": {
+      "choices": [
+        {
+          "capture": "3f5d051a9e673452d0a2d79bda137efb1331ba2bf88a9cdf9137466db361d7a6",
+          "first_option": false,
+          "first_post": false,
+          "matched": true,
+          "method": "4h-weekend",
+          "minimum_loss": false,
+          "shift": 0
+        },
+        {
+          "capture": "3a9796061549df3c3e970928f0d4227b93ec83e38da76981a37dc59bab706be1",
+          "first_option": false,
+          "first_post": false,
+          "matched": true,
+          "method": "2h-weekend",
+          "minimum_loss": true,
+          "shift": 1
+        },
+        {
+          "capture": "e755cc322080602a96dadd78272a12e99b57e7ef5095edb967c299f2b514c9b7",
+          "first_option": false,
+          "first_post": false,
+          "matched": true,
+          "method": "4h-weekend",
+          "minimum_loss": false,
+          "shift": 2
+        },
+        {
+          "capture": "bac45e04d4aa1faabfff90139f0bef0e4319716eef4a3cf4db8ccd6d2bf5f050",
+          "first_option": true,
+          "first_post": false,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 3
+        },
+        {
+          "capture": "0f5795488242479583cdf411f8df0e0d8b2a0f18cefbafa7956e0104c508c436",
+          "first_option": false,
+          "first_post": false,
+          "matched": true,
+          "method": "2h-weekend",
+          "minimum_loss": true,
+          "shift": 4
+        },
+        {
+          "capture": "48622cfb0dd9ea98e4480fcec568f64d2c9b77f03c47a9585eb20eb0e2cbaad6",
+          "first_option": false,
+          "first_post": true,
+          "matched": false,
+          "method": "4h-weekend",
+          "minimum_loss": false,
+          "shift": 5
+        }
+      ],
+      "counts": {
+        "first_option": 1,
+        "first_post": 1,
+        "matched": 5,
+        "minimum_loss": 2
+      }
+    },
+    "short": {
+      "choices": [
+        {
+          "capture": "adb0831f4878e202e7eb62a4a2064de2ce9942f0b6daaf9ecd374a733f501790",
+          "first_option": true,
+          "first_post": true,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 0
+        },
+        {
+          "capture": "c8aa81f7215df53fd74b7a08e497ddb776f71f6967eff5e27eaea6a1379e095f",
+          "first_option": false,
+          "first_post": true,
+          "matched": true,
+          "method": "1h-weekend",
+          "minimum_loss": false,
+          "shift": 1
+        },
+        {
+          "capture": "5aff2ac32c998d73477f5808ee6cdd44c287a318a3bbddbf7dadb2d743c78df9",
+          "first_option": true,
+          "first_post": false,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 2
+        },
+        {
+          "capture": "97ed177d7ada57ac0f38e6a9b68e2e96ac69060ad7da4d59fb88e39344d770e7",
+          "first_option": true,
+          "first_post": false,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 3
+        },
+        {
+          "capture": "13bfab03d1e6a793629b9a51b7f02675519bf09d4e5ae5a72ed20db918944018",
+          "first_option": true,
+          "first_post": false,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 4
+        },
+        {
+          "capture": "c908043983bac3cf10befceef7e469fd0e471e7bd16858b812e2ede13506ee29",
+          "first_option": true,
+          "first_post": false,
+          "matched": true,
+          "method": "1h-any",
+          "minimum_loss": false,
+          "shift": 5
+        }
+      ],
+      "counts": {
+        "first_option": 5,
+        "first_post": 2,
+        "matched": 6,
+        "minimum_loss": 0
+      }
+    }
+  }
+}

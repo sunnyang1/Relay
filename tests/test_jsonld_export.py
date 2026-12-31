@@ -17,6 +17,7 @@ from adl_lite.jsonld_export import (
     export_jsonld_compact,
 )
 from adl_lite.models import (
+    ActionExecStatus,
     ADLActionBlock,
     ADLDocument,
     ADLFrontMatter,
@@ -155,6 +156,7 @@ class TestEventSerialization:
                 actor="agent_3",
                 reasoning="cross-domain check passed",
                 params={"confidence_boost": 0.1},
+                exec_status=ActionExecStatus.EXECUTED,
             )
         )
         result = document_to_jsonld(doc)

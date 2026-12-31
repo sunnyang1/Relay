@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from enum import IntEnum
 from functools import reduce
 from typing import TYPE_CHECKING, Any
@@ -54,108 +53,115 @@ class CRDTState:
     validator_count: int = 0
     evidence_count: int = 0
 
+    _actors: frozenset[str] = frozenset()
+    _evidence: frozenset[str] = frozenset()
+
     def merge(self, other: CRDTState) -> CRDTState:
+        """Union known identities. Legacy count-only inputs are lower bounds."""
+        actors = self._actors | other._actors
+        evidence = self._evidence | other._evidence
         return CRDTState(
             status=max(self.status, other.status),
             confidence=max(self.confidence, other.confidence),
-            validator_count=max(self.validator_count, other.validator_count),
-            evidence_count=max(self.evidence_count, other.evidence_count),
+            validator_count=max(self.validator_count, other.validator_count, len(actors)),
+            evidence_count=max(self.evidence_count, other.evidence_count, len(evidence)),
+            _actors=actors,
+            _evidence=evidence,
         )
 
     @classmethod
     def from_chain(cls, chain: EventChain) -> CRDTState:
-        """Derive the CRDT state of an :class:`EventChain`.
+        from .event_hot import EventType
 
-        Status and confidence come from the chain's own derivations
-        (status LUB, confidence G-Counter max over VALIDATE/SNAPSHOT
-        events), ``validator_count`` is the number of *distinct*
-        validators, and ``evidence_count`` the number of EVIDENCE events
-        — so honest confidence survives poison/spam events in a merge.
-        """
-        from ..models import EventType
-
-        status = StatusOrder[chain.status.name.upper()]
-        confidence = chain.confidence
-        validator_count = len(chain.validators)
-        evidence_count = sum(1 for e in chain.events if e.event_type == EventType.EVIDENCE)
+        actors = frozenset(chain.validators)
+        evidence = frozenset(e.event_id for e in chain.events if e.event_type == EventType.EVIDENCE)
         return cls(
-            status=status,
-            confidence=confidence,
-            validator_count=validator_count,
-            evidence_count=evidence_count,
+            StatusOrder[chain.status.name],
+            chain.confidence,
+            len(actors),
+            len(evidence),
+            actors,
+            evidence,
         )
 
-    def apply_event(self, event_type: str, payload: dict[str, Any]) -> CRDTState:
-        from ..models import EventType
+    def apply_event(
+        self,
+        event_type: str,
+        payload: dict[str, Any],
+        *,
+        actor: str | None = None,
+        event_id: str | None = None,
+    ) -> CRDTState:
+        """Pass the envelope actor and event_id for exact incremental counts."""
+        from .event_hot import EventType, storage_marker
 
-        new_status = self.status
-        if event_type == EventType.VALIDATE.value and self.status in (
-            StatusOrder.PROVISIONAL,
-            StatusOrder.FORKED,
-        ):
-            new_status = StatusOrder.VALIDATED
-        elif event_type == EventType.DEPRECATE.value:
-            new_status = StatusOrder.DEPRECATED
-        elif event_type == EventType.FORK.value and self.status == StatusOrder.PROVISIONAL:
-            new_status = StatusOrder.FORKED
-        elif event_type == EventType.ARCHIVE.value:
-            new_status = StatusOrder.ARCHIVED
+        if storage_marker(event_type, payload):
+            return self
+        statuses: dict[str, StatusOrder] = {
+            EventType.VALIDATE: StatusOrder.VALIDATED,
+            EventType.DEPRECATE: StatusOrder.DEPRECATED,
+            EventType.FORK: StatusOrder.FORKED,
+            EventType.ARCHIVE: StatusOrder.ARCHIVED,
+        }
+        status = statuses.get(event_type, self.status)
+        confidence = self.confidence
+        if event_type in (EventType.VALIDATE, EventType.SNAPSHOT):
+            confidence = max(confidence, min(1.0, float(payload.get("confidence", 0.0))))
+        actors, evidence = self._actors, self._evidence
+        validators, n = self.validator_count, self.evidence_count
+        if event_type == EventType.VALIDATE:
+            actor = actor or payload.get("actor")
+            if not actor or actor not in actors:
+                validators += 1
+            if actor:
+                actors = actors.union((actor,))
+        if event_type == EventType.EVIDENCE:
+            event_id = event_id or payload.get("event_id")
+            if not event_id or event_id not in evidence:
+                n += 1
+            if event_id:
+                evidence = evidence.union((event_id,))
+        return CRDTState(max(self.status, status), confidence, validators, n, actors, evidence)
 
-        new_confidence = max(self.confidence, float(payload.get("confidence", 0.0)))
-        new_validators = self.validator_count + (1 if event_type == EventType.VALIDATE.value else 0)
-        new_evidence = self.evidence_count + (1 if event_type == EventType.EVIDENCE.value else 0)
 
-        result = CRDTState(
-            status=new_status,
-            confidence=new_confidence,
-            validator_count=new_validators,
-            evidence_count=new_evidence,
-        )
-        assert result.status >= self.status
-        assert result.confidence >= self.confidence
-        assert result.validator_count >= self.validator_count
-        assert result.evidence_count >= self.evidence_count
-        return result
-
-
-def _merge_two_chains(chain_a, chain_b) -> EventChain:
-    from ..models import Event, EventChain
+def _merge_two_chains(chain_a: EventChain, chain_b: EventChain) -> EventChain:
+    from .chain import EventChain
+    from .event_hot import Event, instant
 
     if chain_a.concept_id != chain_b.concept_id:
-        raise ValueError(
-            f"Cannot merge chains with different concept_ids: "
-            f"{chain_a.concept_id} vs {chain_b.concept_id}"
-        )
-    event_map: dict[str, Event] = {}
-    for event in chain_a.events:
-        event_map[event.event_id] = event
-    for event in chain_b.events:
-        if event.event_id in event_map:
-            existing = event_map[event.event_id]
-            try:
-                existing_ts = datetime.fromisoformat(existing.timestamp)
-            except (ValueError, TypeError):
-                existing_ts = datetime.min.replace(tzinfo=timezone.utc)
-            try:
-                new_ts = datetime.fromisoformat(event.timestamp)
-            except (ValueError, TypeError):
-                new_ts = datetime.min.replace(tzinfo=timezone.utc)
-            if new_ts >= existing_ts:
-                event_map[event.event_id] = event
-        else:
-            event_map[event.event_id] = event
-
-    sorted_events = sorted(
-        event_map.values(),
-        key=lambda e: (
-            datetime.fromisoformat(e.timestamp)
-            if e.timestamp
-            else datetime.min.replace(tzinfo=timezone.utc)
-        ),
+        raise ValueError("Cannot merge chains with different concept_ids")
+    a, b = chain_a.events, chain_b.events
+    # Preserve the shared prefix even when several facts have the same
+    # timestamp. A signed prefix cannot be sorted by random identifiers.
+    common = 0
+    for x, y in zip(a, b, strict=False):
+        if x != y:
+            break
+        common += 1
+    if common == min(len(a), len(b)):
+        source = a if len(a) >= len(b) else b
+        return EventChain.from_stored(chain_a.concept_id, [e.model_copy(deep=True) for e in source])
+    if any(not c.verify_expanded() for c in (chain_a, chain_b)):
+        raise ValueError("Merge requires complete, valid source histories")
+    events: dict[str, Event] = {}
+    for event in (*a, *b):
+        other = events.get(event.event_id)
+        if other is None or instant(event.timestamp) > instant(other.timestamp):
+            events[event.event_id] = event
+        elif instant(event.timestamp) == instant(other.timestamp):
+            if event.model_dump(exclude={"previous_event_id", "hash"}) != other.model_dump(
+                exclude={"previous_event_id", "hash"}
+            ):
+                raise ValueError("Conflicting events share an identifier and timestamp")
+    merged = EventChain.from_stored(
+        chain_a.concept_id, [e.model_copy(deep=True) for e in a[:common]]
     )
-    merged = EventChain(concept_id=chain_a.concept_id)
-    for event in sorted_events:
+    for e in a[:common]:
+        del events[e.event_id]
+    for event in sorted(events.values(), key=lambda e: (instant(e.timestamp), e.event_id)):
         merged.append(event)
+        if (event.proof or event.signature) and event.hash != merged[-1].hash:
+            raise ValueError("Cannot re-anchor signed events. Retain separate source chains.")
     return merged
 
 
@@ -173,10 +179,9 @@ def merge_event_chains(*chains: EventChain) -> EventChain:
                     f"{first_id} (chain 1) vs {chain.concept_id} (chain {i})"
                 )
     if len(chains) == 1:
-        result = EventChain(concept_id=chains[0].concept_id)
-        for event in chains[0].events:
-            result.append(event)
-        return result
+        return EventChain.from_stored(
+            chains[0].concept_id, [e.model_copy(deep=True) for e in chains[0]]
+        )
     if len(chains) == 2:
         return _merge_two_chains(chains[0], chains[1])
     return reduce(_merge_two_chains, chains)

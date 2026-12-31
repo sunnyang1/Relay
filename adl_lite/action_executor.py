@@ -19,6 +19,7 @@ Architecture:
 from __future__ import annotations
 
 from typing import Any, Protocol
+from uuid import uuid4
 
 from .events.calibration import MARGINCalibrator
 from .logging_config import get_logger
@@ -79,7 +80,15 @@ class CalibrationSideEffect:
         context = str(params.get("context", "general"))
         alpha = float(params.get("alpha", 0.3))
         actor = action.actor or "system"
-        self.calibrator.update_accuracy_ewma(actor, observed_f, context=context, alpha=alpha)
+        self.calibrator.update_accuracy_ewma(
+            actor,
+            observed_f,
+            context=context,
+            alpha=alpha,
+            observation_id=f"action:{doc.adl_id}:{action.action_block_id}"
+            if action.action_block_id
+            else None,
+        )
         return SideEffectResult(
             True,
             f"Updated {actor} accuracy in context '{context}' with observed {observed_f}",
@@ -193,6 +202,10 @@ class ActionExecutor:
 
     def _execute_one(self, doc: ADLDocument, action: ADLActionBlock) -> list[ExecutionEntry]:
         """Internal: validate + dispatch + update status."""
+        if action.exec_status == ActionExecStatus.EXECUTED:
+            return action.execution_log
+        if not action.action_block_id:
+            action.action_block_id = uuid4().hex
         log: list[ExecutionEntry] = []
 
         # 1. Validate action name
@@ -297,20 +310,14 @@ class ActionExecutor:
                 all_ok = False
 
         # 5. Trigger status transition if declared
-        if action_def.triggers_transition:
+        if all_ok and action_def.triggers_transition:
             self._apply_transition(doc, action, action_def)
-
-        # 5b. Calibration feedback: if the transition was VALIDATE, trigger
-        #     an implicit EWMA accuracy update for the action's actor.
-        #     The observed_accuracy is derived from the confidence payload
-        #     attached to the VALIDATE event, providing a continuous feedback
-        #     loop between validation outcomes and per-actor trust scores.
-        if action_def.triggers_transition and "validated" in action_def.triggers_transition:
-            confidence = float(action.params.get("confidence", 0.5))
-            actor = action.actor or "system"
-            context = str(action.params.get("context", "general"))
-            alpha = float(action.params.get("alpha", 0.3))
-            self._calibrator.update_accuracy_ewma(actor, confidence, context=context, alpha=alpha)
+        elif all_ok:
+            receipt = doc._action_event(action)
+            if receipt is not None:
+                chain = doc.event_chain
+                chain.append(receipt)
+                doc.refresh_snapshot(chain)
 
         # 6. Update status
         action.exec_status = ActionExecStatus.EXECUTED if all_ok else ActionExecStatus.FAILED
@@ -361,7 +368,11 @@ class ActionExecutor:
                 actor=action.actor or "action-executor",
                 reasoning=action.reasoning
                 or f"Action '{action_def.name}' triggered transition {transition}",
-                payload={"new_status": new_status.value, **action.params},
+                payload={
+                    **action.params,
+                    "new_status": new_status.value,
+                    "action_block_id": action.action_block_id,
+                },
             )
         )
 

@@ -11,6 +11,9 @@ from uuid import uuid4
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
 
 CANON_VERSION = "1.0"
+# Reuse the standard encoder configuration. encode() creates all traversal
+# state per call, so concurrent writers do not share mutable message state.
+_CANONICAL_JSON = json.JSONEncoder(sort_keys=True, default=str)
 
 
 def _round_floats(obj: Any, ndigits: int = 6) -> Any:
@@ -181,6 +184,20 @@ class EventType(str, Enum):
     MESSAGE = "message"
 
 
+def instant(value: str) -> datetime:
+    """Compare ISO timestamps as instants. Historical naive values use UTC."""
+    stamp = datetime.fromisoformat(value[:-1] + "+00:00" if value.endswith("Z") else value)
+    return stamp if stamp.tzinfo else stamp.replace(tzinfo=timezone.utc)
+
+
+def storage_marker(kind: EventType | str, payload: dict[str, Any]) -> bool:
+    """Recognise both legacy cold-storage markers and new, explicitly tagged ones."""
+    return (
+        kind == EventType.ARCHIVE
+        and {"archive_pointer", "archive_file", "archived_count"} <= payload.keys()
+    )
+
+
 class Event(BaseModel):
     """One append-only fact in an :class:`EventChain`.
 
@@ -249,6 +266,4 @@ class Event(BaseModel):
             "prev_hash": self._prev_hash,
             "canon_version": CANON_VERSION,
         }
-        return hashlib.sha256(
-            json.dumps(content, sort_keys=True, default=str).encode("utf-8")
-        ).hexdigest()
+        return hashlib.sha256(_CANONICAL_JSON.encode(content).encode("utf-8")).hexdigest()

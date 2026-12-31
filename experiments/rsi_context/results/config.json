@@ -1,0 +1,296 @@
+{
+  "diagnostic_only": true,
+  "executable_inputs": "a967630ad2e2872fb954af0d41e48b86460b31c656144187554a1e3e070cbf9c",
+  "grid": [
+    "a0-z0",
+    "a0-z0.5",
+    "a0-z1",
+    "a0.25-z0",
+    "a0.25-z0.5",
+    "a0.25-z1",
+    "a0.5-z0",
+    "a0.5-z0.5",
+    "a0.5-z1",
+    "a0.75-z0",
+    "a0.75-z0.5",
+    "a0.75-z1",
+    "a0.9-z0",
+    "a0.9-z0.5",
+    "a0.9-z1"
+  ],
+  "original": "cbbded6062994254d66ce937c4cc59262d31e02cbedc9bd82cc85ee4f1634c1d",
+  "settings": {
+    "2": {
+      "Demographic": {
+        "A": 60,
+        "B": 2,
+        "selectors": {
+          "G1": 14,
+          "G2": 14,
+          "equal_selector": 11,
+          "fixed_selector": 0,
+          "pooled": 14
+        }
+      },
+      "Finance": {
+        "A": 114,
+        "B": 2,
+        "selectors": {
+          "G1": 13,
+          "G2": 12,
+          "equal_selector": 12,
+          "fixed_selector": 0,
+          "pooled": 13
+        }
+      },
+      "Industry": {
+        "A": 104,
+        "B": 2,
+        "selectors": {
+          "G1": 9,
+          "G2": 11,
+          "equal_selector": 11,
+          "fixed_selector": 13,
+          "pooled": 10
+        }
+      },
+      "Macro": {
+        "A": 104,
+        "B": 2,
+        "selectors": {
+          "G1": 13,
+          "G2": 12,
+          "equal_selector": 12,
+          "fixed_selector": 4,
+          "pooled": 12
+        }
+      },
+      "Micro": {
+        "A": 114,
+        "B": 2,
+        "selectors": {
+          "G1": 12,
+          "G2": 12,
+          "equal_selector": 12,
+          "fixed_selector": 0,
+          "pooled": 12
+        }
+      },
+      "Other": {
+        "A": 3,
+        "B": 2,
+        "selectors": {
+          "G1": 0,
+          "G2": 4,
+          "equal_selector": 4,
+          "fixed_selector": 4,
+          "pooled": 4
+        }
+      }
+    },
+    "32": {
+      "Demographic": {
+        "A": 60,
+        "B": 32,
+        "selectors": {
+          "G1": 14,
+          "G2": 9,
+          "equal_selector": 9,
+          "fixed_selector": 3,
+          "pooled": 9
+        }
+      },
+      "Finance": {
+        "A": 114,
+        "B": 32,
+        "selectors": {
+          "G1": 13,
+          "G2": 12,
+          "equal_selector": 9,
+          "fixed_selector": 9,
+          "pooled": 12
+        }
+      },
+      "Industry": {
+        "A": 104,
+        "B": 32,
+        "selectors": {
+          "G1": 9,
+          "G2": 12,
+          "equal_selector": 12,
+          "fixed_selector": 12,
+          "pooled": 12
+        }
+      },
+      "Macro": {
+        "A": 104,
+        "B": 32,
+        "selectors": {
+          "G1": 13,
+          "G2": 13,
+          "equal_selector": 9,
+          "fixed_selector": 6,
+          "pooled": 9
+        }
+      },
+      "Micro": {
+        "A": 114,
+        "B": 32,
+        "selectors": {
+          "G1": 12,
+          "G2": 12,
+          "equal_selector": 3,
+          "fixed_selector": 3,
+          "pooled": 12
+        }
+      },
+      "Other": {
+        "A": 3,
+        "B": 3,
+        "selectors": {
+          "G1": 0,
+          "G2": 6,
+          "equal_selector": 6,
+          "fixed_selector": 6,
+          "pooled": 6
+        }
+      }
+    },
+    "8": {
+      "Demographic": {
+        "A": 60,
+        "B": 8,
+        "selectors": {
+          "G1": 14,
+          "G2": 9,
+          "equal_selector": 9,
+          "fixed_selector": 9,
+          "pooled": 9
+        }
+      },
+      "Finance": {
+        "A": 114,
+        "B": 8,
+        "selectors": {
+          "G1": 13,
+          "G2": 13,
+          "equal_selector": 6,
+          "fixed_selector": 6,
+          "pooled": 13
+        }
+      },
+      "Industry": {
+        "A": 104,
+        "B": 8,
+        "selectors": {
+          "G1": 9,
+          "G2": 9,
+          "equal_selector": 7,
+          "fixed_selector": 7,
+          "pooled": 9
+        }
+      },
+      "Macro": {
+        "A": 104,
+        "B": 8,
+        "selectors": {
+          "G1": 13,
+          "G2": 12,
+          "equal_selector": 9,
+          "fixed_selector": 9,
+          "pooled": 12
+        }
+      },
+      "Micro": {
+        "A": 114,
+        "B": 8,
+        "selectors": {
+          "G1": 12,
+          "G2": 12,
+          "equal_selector": 12,
+          "fixed_selector": 0,
+          "pooled": 12
+        }
+      },
+      "Other": {
+        "A": 3,
+        "B": 3,
+        "selectors": {
+          "G1": 0,
+          "G2": 6,
+          "equal_selector": 6,
+          "fixed_selector": 6,
+          "pooled": 6
+        }
+      }
+    },
+    "all": {
+      "Demographic": {
+        "A": 60,
+        "B": 59,
+        "selectors": {
+          "G1": 14,
+          "G2": 9,
+          "equal_selector": 9,
+          "fixed_selector": 3,
+          "pooled": 9
+        }
+      },
+      "Finance": {
+        "A": 114,
+        "B": 114,
+        "selectors": {
+          "G1": 13,
+          "G2": 12,
+          "equal_selector": 9,
+          "fixed_selector": 9,
+          "pooled": 9
+        }
+      },
+      "Industry": {
+        "A": 104,
+        "B": 104,
+        "selectors": {
+          "G1": 9,
+          "G2": 10,
+          "equal_selector": 12,
+          "fixed_selector": 12,
+          "pooled": 12
+        }
+      },
+      "Macro": {
+        "A": 104,
+        "B": 104,
+        "selectors": {
+          "G1": 13,
+          "G2": 12,
+          "equal_selector": 12,
+          "fixed_selector": 12,
+          "pooled": 12
+        }
+      },
+      "Micro": {
+        "A": 114,
+        "B": 114,
+        "selectors": {
+          "G1": 12,
+          "G2": 12,
+          "equal_selector": 12,
+          "fixed_selector": 3,
+          "pooled": 12
+        }
+      },
+      "Other": {
+        "A": 3,
+        "B": 3,
+        "selectors": {
+          "G1": 0,
+          "G2": 6,
+          "equal_selector": 6,
+          "fixed_selector": 6,
+          "pooled": 6
+        }
+      }
+    }
+  }
+}

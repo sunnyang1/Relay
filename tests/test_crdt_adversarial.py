@@ -24,7 +24,7 @@ class TestCRDTConcurrentWrites:
 
         merged = s1.merge(s2)
         assert merged.status == StatusOrder.VALIDATED
-        assert merged.validator_count == 1  # G-Counter max of (1, 1)
+        assert merged.validator_count == 2
 
     def test_concurrent_validate_and_deprecate_merge_to_deprecated(self):
         """One agent validates, another deprecates → deprecate wins (higher in lattice)."""
@@ -62,9 +62,7 @@ class TestCRDTReplayResistance:
         assert s.confidence == confidence_after_first, (
             "Replayed validate should not increase confidence (same confidence value)"
         )
-        # Note: validator_count increments on every VALIDATE event in this simplified
-        # G-Counter model. Full actor-deduplication requires a G-Set over actor IDs,
-        # which is Phase 3 work (cryptographic identity binding).
+        assert s.validator_count == 1
 
 
 class TestCRDTPoisonedMerge:

@@ -177,6 +177,7 @@ def _s3_prov_register(doc, concept_id: str) -> None:
 
 def _s3_prov_validate(doc, concept_id: str, validator: str, confidence: float) -> None:
     """Add validation activity to PROV-O document."""
+    from prov.constants import XSD_DOUBLE
     from prov.model import Literal, Namespace
 
     ns = Namespace("ex", "http://example.org/")
@@ -187,7 +188,7 @@ def _s3_prov_validate(doc, concept_id: str, validator: str, confidence: float) -
         ns[f"{concept_id}-validate-{validator}"],
         other_attributes={
             "prov:label": "validate",
-            adl["confidence"]: Literal(confidence, "xsd:double"),
+            adl["confidence"]: Literal(confidence, XSD_DOUBLE),
         },
     )
     doc.agent(ns[validator], {"prov:label": validator})

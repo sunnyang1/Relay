@@ -17,6 +17,7 @@ from .memory import ADLMemory
 from .models import DiscoveryStatus, Event, EventChain
 from .ontology import OntologyManager
 from .parser import ADLParseError, parse_file
+from .storage.atomic import staged_path
 from .validator import ADLValidator
 
 logger = get_logger(__name__)
@@ -38,6 +39,20 @@ def _load_engine(state_path: Path) -> ConsensusEngine:
 
     data = json.loads(state_path.read_text(encoding="utf-8"))
     for cid, events_data in data.get("chains", {}).items():
+        if any("_prev_hash" in row or "previous_event_id" in row for row in events_data):
+            restored = []
+            for row in events_data:
+                if (
+                    not {"event_id", "hash", "_prev_hash", "previous_event_id"} <= row.keys()
+                    or not row["hash"]
+                ):
+                    raise ADLConsensusError(f"Incomplete event links for {cid}")
+                event = Event.model_validate({**row, "concept_id": cid})
+                event._prev_hash = row["_prev_hash"]
+                restored.append(event)
+            engine.chains[cid] = EventChain.from_stored(cid, restored)
+            continue
+        # Legacy files without predecessor links have to be linked on import.
         chain = EventChain(concept_id=cid)
         for raw in events_data:
             event = Event(
@@ -86,8 +101,8 @@ def _save_engine(engine: ConsensusEngine, state_path: Path) -> None:
             for cid, chain in engine.chains.items()
         }
     }
-    state_path.parent.mkdir(parents=True, exist_ok=True)
-    state_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    with staged_path(state_path) as pending:
+        pending.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
 
 def _cmd_parse(args: argparse.Namespace) -> int:
@@ -1333,6 +1348,10 @@ def _cmd_attest_replay(args: argparse.Namespace) -> int:
     engine = _load_engine(state_path)
     chain = engine.chains.get(doc.adl_id)
 
+    if chain is not None:
+        append_attestation(chain, event, private_key=key, verification_method=None)
+        _save_engine(engine, state_path)
+
     if args.json or chain is None:
         print(
             json.dumps(
@@ -1351,10 +1370,8 @@ def _cmd_attest_replay(args: argparse.Namespace) -> int:
                 f"note: {doc.adl_id} not in consensus state {state_path}; verdict NOT appended",
                 file=sys.stderr,
             )
-        return 0
+        return 2 if outcome.verdict == "refute" else 0
 
-    append_attestation(chain, event, private_key=key, verification_method=None)
-    _save_engine(engine, state_path)
     print(
         f"attest {outcome.verdict}: {args.execution_id} "
         f"({outcome.reason}; replay {outcome.duration_ms} ms)"
@@ -1846,6 +1863,11 @@ def _build_parser() -> argparse.ArgumentParser:
         description="ADL Lite — parse, validate, store, and manage capability lifecycle consensus",
     )
     sub = parser.add_subparsers(dest="command", required=True)
+    from .experience.cli import configure as configure_experience
+
+    configure_experience(
+        sub.add_parser("experience", help="Rebuild experience and check a handover offline")
+    )
 
     # NOTE: --strict-template is registered BOTH here (legacy position, kept for
     # backward compatibility — argparse only applies a subparser's flag default

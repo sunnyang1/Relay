@@ -1,0 +1,26 @@
+{
+  "change_from_adding_B": {
+    "Monthly/A": -0.07874595,
+    "Monthly/B": 0.47612464,
+    "Monthly/C": -0.181947029,
+    "Quarterly/A": -0.016892805,
+    "Quarterly/B": 0.522827183,
+    "Quarterly/C": -0.063592071,
+    "Yearly/A": 0.124651628,
+    "Yearly/B": 0.32718766,
+    "Yearly/C": -0.222921694
+  },
+  "harm_counts_match": true,
+  "max_absolute_error": 4.9952e-10,
+  "per_frequency": {
+    "Daily": 2768,
+    "Hourly": 272,
+    "Monthly": 7952,
+    "Quarterly": 15968,
+    "Weekly": 192,
+    "Yearly": 15280
+  },
+  "positions_before_arm_reuse": 372192,
+  "scored_arms": 408,
+  "unique_held_series": 42432
+}

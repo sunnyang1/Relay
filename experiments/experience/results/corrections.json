@@ -1,0 +1,37 @@
+{
+  "complete": true,
+  "parent": "10503236e85843751822a0a821d08ab5201b118338a3c98fcd59a7061c151107",
+  "replicas": {
+    "0": {
+      "full_rows": 720000,
+      "independent": 1200,
+      "matched_frozen_predictions": 1200,
+      "missing_blocked_and_restored": 30,
+      "prior_and_final_replayed": 1,
+      "selective_rows": 24000,
+      "sequential_selective_rows": 2400,
+      "sequential_two_desk": 60
+    },
+    "1": {
+      "full_rows": 720000,
+      "independent": 1200,
+      "matched_frozen_predictions": 1200,
+      "missing_blocked_and_restored": 30,
+      "prior_and_final_replayed": 1,
+      "selective_rows": 24000,
+      "sequential_selective_rows": 2400,
+      "sequential_two_desk": 60
+    }
+  },
+  "study": "continuity-01",
+  "totals": {
+    "full_rows": 1440000,
+    "independent": 2400,
+    "matched_frozen_predictions": 2400,
+    "missing_blocked_and_restored": 60,
+    "prior_and_final_replayed": 2,
+    "selective_rows": 48000,
+    "sequential_selective_rows": 4800,
+    "sequential_two_desk": 120
+  }
+}

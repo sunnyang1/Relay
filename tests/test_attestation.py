@@ -624,7 +624,8 @@ def _write_key(tmp_path):
 
 
 class TestCliAttest:
-    def test_full_replay_flow(self, tmp_path, capsys):
+    @pytest.mark.parametrize("as_json", [False, True])
+    def test_full_replay_flow(self, tmp_path, capsys, as_json):
         doc, input_file, content = _write_doc(tmp_path)
         key_file = _write_key(tmp_path)
         state = tmp_path / "state.json"
@@ -682,6 +683,7 @@ class TestCliAttest:
                     str(state),
                     "--log-dir",
                     str(log_dir),
+                    *(["--json"] if as_json else []),
                 ]
             )
         assert e.value.code == 0
@@ -698,6 +700,7 @@ class TestCliAttest:
         from adl_lite.cli import _load_engine
 
         chain = _load_engine(state).chains[adl_id]
+        assert sum(e.event_type == EventType.ATTEST for e in chain) == 1
         assert chain.verify_integrity()
 
     def test_replay_missing_execution_id(self, tmp_path, capsys):

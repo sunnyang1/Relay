@@ -1,0 +1,81 @@
+{
+  "excluded": 32,
+  "exposure": {
+    "gain_in_triggered_months": 0.028589424567,
+    "hours": 2297,
+    "losses": 0,
+    "months": 16,
+    "ties": 0,
+    "wins": 16
+  },
+  "methods": {
+    "all": {
+      "combo_gain": 0.000776100579,
+      "combo_losses": 22,
+      "combo_wins": 18,
+      "mean_brier": 0.089626385411,
+      "method": "pool_if_sparse(2,4)",
+      "ties": 0
+    },
+    "combo": {
+      "combo_gain": 0.0,
+      "combo_losses": 0,
+      "combo_wins": 0,
+      "mean_brier": 0.088850284832,
+      "method": "pool_if_sparse(0,1)",
+      "ties": 40
+    },
+    "direct": {
+      "combo_gain": 0.0,
+      "combo_losses": 0,
+      "combo_wins": 0,
+      "mean_brier": 0.088850284832,
+      "method": "pool_if_sparse(0,1)",
+      "ties": 40
+    },
+    "fixed": {
+      "combo_gain": -0.001712084871,
+      "combo_losses": 15,
+      "combo_wins": 1,
+      "mean_brier": 0.087138199961,
+      "method": "pool_if_sparse(0,4)",
+      "ties": 24
+    },
+    "original": {
+      "combo_gain": 0.011435769827,
+      "combo_losses": 0,
+      "combo_wins": 16,
+      "mean_brier": 0.100286054659,
+      "method": "2h-weekend",
+      "ties": 24
+    },
+    "pooled": {
+      "combo_gain": 0.002483722954,
+      "combo_losses": 14,
+      "combo_wins": 26,
+      "mean_brier": 0.091334007786,
+      "method": "2h-any",
+      "ties": 0
+    },
+    "random": {
+      "combo_gain": 0.002553481315,
+      "combo_losses": 7,
+      "combo_wins": 33,
+      "mean_brier": 0.091403766147,
+      "method": "all 84 triples, equally weighted",
+      "ties": 0
+    },
+    "self": {
+      "combo_gain": 0.011274399965,
+      "combo_losses": 3,
+      "combo_wins": 37,
+      "mean_brier": 0.100124684797,
+      "method": "self",
+      "ties": 0
+    }
+  },
+  "months": 40,
+  "passed": false,
+  "reference": "9259f1fbfe7e85b05fa5b84fb8bf75613f5601fb8ebf2eacb6f2b9149bbe91db",
+  "scored_hours": 22238
+}

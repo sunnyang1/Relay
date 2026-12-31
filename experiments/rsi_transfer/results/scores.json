@@ -1,0 +1,351 @@
+{
+  "deploy": false,
+  "model_calls": 0,
+  "plans": "f0ba92476e16203af6c8c02c838e2ff25e544b9050c32a597e6312403e9f1f6e",
+  "primary": "Daily",
+  "results": {
+    "Daily": {
+      "above_five": {
+        "Com": 26,
+        "current_only": 61,
+        "direct": 39,
+        "equal": 410,
+        "keep": 0,
+        "latest": 30,
+        "old": 103,
+        "profile": 72
+      },
+      "actors": {
+        "D": {
+          "changed_operations_vs_latest": 386,
+          "groups_latest": 0,
+          "loss": {
+            "Com": 2.941522889,
+            "current_only": 3.06357872,
+            "direct": 2.969515179,
+            "equal": 3.049495334,
+            "keep": 3.062937446,
+            "latest": 2.953557748,
+            "old": 2.984482164,
+            "profile": 2.984482164
+          },
+          "reduction_vs_latest": {
+            "by_target": {
+              "combination": -0.02391331,
+              "equal": -0.030037239,
+              "executor": -0.038822699
+            },
+            "double_loss": -0.09227351,
+            "improved": 2992,
+            "mean_reduction": -0.030924416,
+            "unchanged": 2687,
+            "worsened": 2625
+          },
+          "severe": {
+            "Com": 10,
+            "current_only": 31,
+            "direct": 7,
+            "equal": 15,
+            "keep": 0,
+            "latest": 7,
+            "old": 8,
+            "profile": 8
+          }
+        },
+        "E": {
+          "changed_operations_vs_latest": 95,
+          "groups_latest": 85,
+          "loss": {
+            "Com": 2.941522889,
+            "current_only": 3.077164381,
+            "direct": 3.167646102,
+            "equal": 5.666495013,
+            "keep": 6.000157144,
+            "latest": 3.133671116,
+            "old": 3.661796126,
+            "profile": 3.432168295
+          },
+          "reduction_vs_latest": {
+            "by_target": {
+              "combination": -0.314734957,
+              "equal": -0.119345797,
+              "executor": -0.461410783
+            },
+            "double_loss": -0.670795791,
+            "improved": 533,
+            "mean_reduction": -0.298497179,
+            "unchanged": 6814,
+            "worsened": 957
+          },
+          "severe": {
+            "Com": 16,
+            "current_only": 30,
+            "direct": 32,
+            "equal": 395,
+            "keep": 0,
+            "latest": 23,
+            "old": 95,
+            "profile": 64
+          }
+        }
+      },
+      "checks": {
+        "beat_Com": false,
+        "beat_current_only": false,
+        "beat_direct": false,
+        "beat_equal": true,
+        "beat_keep": true,
+        "beat_latest": false,
+        "beat_old": true,
+        "both_nonworse": false,
+        "interval_positive": false,
+        "margin_0.05": false,
+        "tail": false
+      },
+      "feedback": 1384,
+      "groups": 173,
+      "interval": {
+        "categories": {
+          "Finance": {
+            "mean": -0.049937023,
+            "n": 64
+          },
+          "Industry": {
+            "mean": -0.030049967,
+            "n": 17
+          },
+          "Macro": {
+            "mean": -0.197348325,
+            "n": 5
+          },
+          "Micro": {
+            "mean": -0.274199084,
+            "n": 61
+          },
+          "Other": {
+            "mean": -0.272125513,
+            "n": 26
+          }
+        },
+        "high": -0.104102967,
+        "low": -0.235055725
+      },
+      "loss": {
+        "Com": 2.941522889,
+        "current_only": 3.07037155,
+        "direct": 3.06858064,
+        "equal": 4.357995173,
+        "keep": 4.531547295,
+        "latest": 3.043614432,
+        "old": 3.323139145,
+        "profile": 3.20832523
+      },
+      "pilot": false,
+      "positions": 16608,
+      "reduction_vs_latest": -0.164710798,
+      "test": 2768
+    },
+    "Hourly": {
+      "above_five": {
+        "Com": 376,
+        "current_only": 152,
+        "direct": 150,
+        "equal": 120,
+        "keep": 0,
+        "latest": 184,
+        "old": 125,
+        "profile": 127
+      },
+      "actors": {
+        "D": {
+          "changed_operations_vs_latest": 46,
+          "groups_latest": 1,
+          "loss": {
+            "Com": 23.767625874,
+            "current_only": 15.517313657,
+            "direct": 15.298881445,
+            "equal": 17.192760108,
+            "keep": 18.413900462,
+            "latest": 18.199986207,
+            "old": 15.035421056,
+            "profile": 15.035421056
+          },
+          "reduction_vs_latest": {
+            "by_target": {
+              "combination": 3.584923122,
+              "equal": 3.011807118,
+              "executor": 2.896965213
+            },
+            "double_loss": 2.05371504,
+            "improved": 474,
+            "mean_reduction": 3.164565151,
+            "unchanged": 80,
+            "worsened": 262
+          },
+          "severe": {
+            "Com": 197,
+            "current_only": 76,
+            "direct": 69,
+            "equal": 57,
+            "keep": 0,
+            "latest": 87,
+            "old": 63,
+            "profile": 63
+          }
+        },
+        "E": {
+          "changed_operations_vs_latest": 44,
+          "groups_latest": 1,
+          "loss": {
+            "Com": 23.767625874,
+            "current_only": 15.586797429,
+            "direct": 15.517424463,
+            "equal": 16.764477324,
+            "keep": 18.27871351,
+            "latest": 18.230948723,
+            "old": 14.99740122,
+            "profile": 15.029849511
+          },
+          "reduction_vs_latest": {
+            "by_target": {
+              "combination": 3.72669148,
+              "equal": 2.614268519,
+              "executor": 3.262337639
+            },
+            "double_loss": 2.40240728,
+            "improved": 367,
+            "mean_reduction": 3.201099213,
+            "unchanged": 134,
+            "worsened": 315
+          },
+          "severe": {
+            "Com": 179,
+            "current_only": 76,
+            "direct": 81,
+            "equal": 63,
+            "keep": 0,
+            "latest": 97,
+            "old": 62,
+            "profile": 64
+          }
+        }
+      },
+      "feedback": 136,
+      "groups": 17,
+      "loss": {
+        "Com": 23.767625874,
+        "current_only": 15.552055543,
+        "direct": 15.408152954,
+        "equal": 16.978618716,
+        "keep": 18.346306986,
+        "latest": 18.215467465,
+        "old": 15.016411138,
+        "profile": 15.032635283
+      },
+      "positions": 1632,
+      "reduction_vs_latest": 3.182832182,
+      "test": 272
+    },
+    "Weekly": {
+      "above_five": {
+        "Com": 33,
+        "current_only": 40,
+        "direct": 11,
+        "equal": 55,
+        "keep": 0,
+        "latest": 16,
+        "old": 11,
+        "profile": 11
+      },
+      "actors": {
+        "D": {
+          "changed_operations_vs_latest": 24,
+          "groups_latest": 1,
+          "loss": {
+            "Com": 8.613243394,
+            "current_only": 8.373475355,
+            "direct": 8.195449111,
+            "equal": 8.382098642,
+            "keep": 8.443434196,
+            "latest": 8.326625487,
+            "old": 8.219303341,
+            "profile": 8.219303341
+          },
+          "reduction_vs_latest": {
+            "by_target": {
+              "combination": 0.111879508,
+              "equal": 0.080199533,
+              "executor": 0.129887397
+            },
+            "double_loss": -0.061193772,
+            "improved": 172,
+            "mean_reduction": 0.107322146,
+            "unchanged": 226,
+            "worsened": 178
+          },
+          "severe": {
+            "Com": 12,
+            "current_only": 15,
+            "direct": 3,
+            "equal": 4,
+            "keep": 0,
+            "latest": 6,
+            "old": 3,
+            "profile": 3
+          }
+        },
+        "E": {
+          "changed_operations_vs_latest": 3,
+          "groups_latest": 10,
+          "loss": {
+            "Com": 8.613243394,
+            "current_only": 8.291007028,
+            "direct": 8.069515254,
+            "equal": 13.194158128,
+            "keep": 14.17493918,
+            "latest": 8.430932138,
+            "old": 8.048557527,
+            "profile": 8.208439838
+          },
+          "reduction_vs_latest": {
+            "by_target": {
+              "combination": 0.286561969,
+              "equal": 0.128262501,
+              "executor": 0.252652431
+            },
+            "double_loss": 0.137895486,
+            "improved": 25,
+            "mean_reduction": 0.2224923,
+            "unchanged": 528,
+            "worsened": 23
+          },
+          "severe": {
+            "Com": 21,
+            "current_only": 25,
+            "direct": 8,
+            "equal": 51,
+            "keep": 0,
+            "latest": 10,
+            "old": 8,
+            "profile": 8
+          }
+        }
+      },
+      "feedback": 96,
+      "groups": 12,
+      "loss": {
+        "Com": 8.613243394,
+        "current_only": 8.332241191,
+        "direct": 8.132482183,
+        "equal": 10.788128385,
+        "keep": 11.309186688,
+        "latest": 8.378778813,
+        "old": 8.133930434,
+        "profile": 8.21387159
+      },
+      "positions": 1152,
+      "reduction_vs_latest": 0.164907223,
+      "test": 192
+    }
+  }
+}

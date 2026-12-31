@@ -1,0 +1,95 @@
+{
+  "os": "WSL Ubuntu, Python 3.14.4",
+  "pytest": {
+    "passed": 2294,
+    "skipped": 11,
+    "warnings": 6
+  },
+  "replay": "Clean archive on Windows, Python 3.12.16, NumPy 2.5.5, no external inference",
+  "runner": {
+    "E27": {
+      "incremental_verify_ms": 207.841,
+      "integrity_ok": true,
+      "n_events": 1000000,
+      "projected": false
+    },
+    "E28": {
+      "appended_events": 100000,
+      "integrity_rate": 1.0,
+      "throughput_eps": 8142.0,
+      "worker_errors": 0
+    },
+    "absent_input": "HI-Small_Trans.csv",
+    "non_passing": {
+      "E10": "failed",
+      "E12": "failed",
+      "E27": "partial",
+      "E28": "partial",
+      "E6": "failed",
+      "E7": "failed"
+    },
+    "statuses": {
+      "failed": 4,
+      "partial": 2,
+      "passed": 27
+    }
+  },
+  "snapshot": "b44e0552baf72d2500ab966591319cfd877b4151",
+  "verified_outputs": {
+    "experiments/rsi/results/actions.json.gz": {
+      "canonical_sha256": "db2e963eeec8bf4e5b27a87c0e3a2bb520bbbda7f5a79e8762a6fb7505cba1d2",
+      "equal_bytes": true,
+      "file_sha256": "a052a16fb3b702fdedd686b7814ba7bd1418a884c6315856bed99a74a3ed7538"
+    },
+    "experiments/rsi/results/development.json.gz": {
+      "canonical_sha256": "80fa66d2c78a2d4d0ba7378e917ebabfb07809cc1e1808c09b6ad4684a4e2e38",
+      "equal_bytes": true,
+      "file_sha256": "633890b5fcf8a28954709bca7af55a14600639d2de6a58b866437f5ef48988c0"
+    },
+    "experiments/rsi/results/freeze.json": {
+      "canonical_sha256": "cbbded6062994254d66ce937c4cc59262d31e02cbedc9bd82cc85ee4f1634c1d",
+      "equal_bytes": true,
+      "file_sha256": "36d9df596c57d71ac6c3ca8a2013cd2cf7719dcaa39014e73aa247a49bc45cd8"
+    },
+    "experiments/rsi/results/journal.json": {
+      "canonical_sha256": "aa2dbade83436f5f60bd12740fc125d48288e2812ac6cb7896f94184d1d8f499",
+      "equal_bytes": true,
+      "file_sha256": "86e9054f0da0c888fd696f1d82667ecf971ed26499fc31e2a59f16eaa0c9c458"
+    },
+    "experiments/rsi/results/scores.json": {
+      "canonical_sha256": "5e2cf2ede1a2533359e0f4a5ed39941271e9c77206ce5773b4913fa546658902",
+      "equal_bytes": true,
+      "file_sha256": "407ea98c26686ef51405296829746281e8c9f648227616021fb45300dc64b521"
+    },
+    "experiments/rsi_context/results/actions.json.gz": {
+      "canonical_sha256": "9e710f075c02f7e38a0653ba111020b7ea6225ea6b1e1d00ca6c7560008d2ffb",
+      "equal_bytes": true,
+      "file_sha256": "95d04542fcf7f01cd813c6a777322e984f83f692a6a8b9be1100a900d75dd21f"
+    },
+    "experiments/rsi_context/results/config.json": {
+      "canonical_sha256": "d58b714f316873fea4e1317915414c6e513a5367c9d311d51c5161a8a3882df9",
+      "equal_bytes": true,
+      "file_sha256": "4faff83bb444f57293e57b12a23dd2433589b0c17e328b8f6d3aadb225848dc5"
+    },
+    "experiments/rsi_context/results/scores.json": {
+      "canonical_sha256": "3bb50fad52055ecb6944caeb5802fc0134c09b2ff230aa5c21302b90c6b358de",
+      "equal_bytes": true,
+      "file_sha256": "9f81eeb4e6ce14a9fa675780f88dbe0db6b00607b0518c0015c25147efd4870a"
+    },
+    "experiments/rsi_transfer/results/plans.json.gz": {
+      "canonical_sha256": "f0ba92476e16203af6c8c02c838e2ff25e544b9050c32a597e6312403e9f1f6e",
+      "equal_bytes": true,
+      "file_sha256": "4eff0ddd1ab47dc570d90aa1d143ca5c860e0dddb647cf60096a6001e84fd3dd"
+    },
+    "experiments/rsi_transfer/results/profiles.json": {
+      "canonical_sha256": "2e9e16862dbf813aa813b6125a1c691d9854e19b313e19398d939d39da1643a4",
+      "equal_bytes": true,
+      "file_sha256": "11ffde96031ab82d5f0a0090a151a4ddf24b48b69d13e6aea6fbf7602f2bde5e"
+    },
+    "experiments/rsi_transfer/results/scores.json": {
+      "canonical_sha256": "7012c347e21508b0136f7f7ed3d1df60d1f837f9f3a13697159ec7dc9b1ccee2",
+      "equal_bytes": true,
+      "file_sha256": "d1c9c81919f8ded9ed63b9357344f7ec0169a60ef550d91751d67a9dea66bbf2"
+    }
+  }
+}

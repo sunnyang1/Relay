@@ -1,0 +1,19 @@
+{
+  "aggregate_digests": [
+    "358e0303b033e41e3beff2d9e48361bd5a4fc5d4a4d4e38aacd937f1ef33bf16",
+    "4b500eb19000d61a37a3c2e5845fa9adcfd7993a48c081fbfafc17c5d4f2f497"
+  ],
+  "cases": 600,
+  "changed_labels": 2,
+  "cross_scope_blocked": true,
+  "deployment": false,
+  "endorsement": false,
+  "generation_conflict_blocked": true,
+  "ksi": "ac709263bc3d316fdf9682fcf7b5475a9f86c16f",
+  "model_calls": 0,
+  "purpose": "simulation",
+  "read_only": true,
+  "repeated_writes_noop": true,
+  "stale_advice": "stale_revision",
+  "unavailable_sources_blocked": 600
+}

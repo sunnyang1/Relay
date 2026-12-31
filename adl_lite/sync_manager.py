@@ -226,13 +226,9 @@ class SyncManager:
         Pull new events from center to edge.
         Returns updated edge chain.
         """
-        new_events = SyncManager.diff(edge_chain, center_chain)
-        updated = EventChain(concept_id=edge_chain.concept_id)
-        for e in edge_chain.events:
-            updated.append(e)
-        for e in sorted(new_events, key=lambda e: (e.timestamp, e.hash)):
-            updated.append(e)
-        return updated
+        from .events.crdt import merge_event_chains
+
+        return merge_event_chains(edge_chain, center_chain)
 
     @staticmethod
     def verify_both(

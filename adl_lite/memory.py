@@ -22,9 +22,12 @@ import logging
 import sqlite3
 import threading
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
+from .events.event_hot import instant
 from .storage.cold_storage import ColdStorage
 from .storage.graph_backends import GraphBackend, NetworkXGraphAdapter
 
@@ -179,6 +182,10 @@ class WarmIndex:
     CREATE INDEX IF NOT EXISTS idx_rel_tgt    ON relations(target);
     CREATE INDEX IF NOT EXISTS idx_events_concept ON events(concept_id);
     CREATE INDEX IF NOT EXISTS idx_events_concept_seq ON events(concept_id, timestamp);
+    CREATE TABLE IF NOT EXISTS document_versions (
+        concept_id TEXT NOT NULL, head_id TEXT NOT NULL, raw_json TEXT NOT NULL,
+        PRIMARY KEY(concept_id,head_id)
+    );
     """
 
     def __init__(
@@ -188,6 +195,7 @@ class WarmIndex:
         tenant_id: str | None = None,
     ) -> None:
         self.db_path = db_path
+        self.cold: ColdStorage | None = None
         self.tenant_id = tenant_id
         self._lock = threading.RLock()
         self._degraded = False  # Whether WarmIndex has degraded to Hot-only mode
@@ -204,6 +212,9 @@ class WarmIndex:
         # lacks "ADD COLUMN IF NOT EXISTS", so we probe and ALTER.
         self._ensure_column("documents", "tenant_id", "TEXT")
         self._ensure_column("events", "tenant_id", "TEXT")
+        self._ensure_column("events", "proof_json", "TEXT")
+        self._ensure_column("events", "signature", "TEXT")
+        self._ensure_column("events", "position", "INTEGER")
         # Tenant indexes are created after the column is guaranteed to exist.
         self.conn.execute("CREATE INDEX IF NOT EXISTS idx_doc_tenant ON documents(tenant_id)")
         self.conn.execute("CREATE INDEX IF NOT EXISTS idx_events_tenant ON events(tenant_id)")
@@ -278,7 +289,20 @@ class WarmIndex:
 
     # Document storage
 
-    def insert_document(self, doc: ADLDocument, tenant_id: str | None = None) -> None:
+    @contextmanager
+    def read_snapshot(self) -> Iterator[None]:
+        """Keep the document and its event tail on one SQLite read snapshot."""
+        with self._lock:
+            if self.conn.in_transaction:
+                yield
+                return
+            with self.conn:
+                self.conn.execute("BEGIN")
+                yield
+
+    def insert_document(
+        self, doc: ADLDocument, tenant_id: str | None = None, *, commit: bool = True
+    ) -> None:
         tid = tenant_id or getattr(doc, "_tenant_id", None) or self.tenant_id
         with self._lock:
             fm = doc.front_matter
@@ -303,11 +327,12 @@ class WarmIndex:
                     tid,
                 ),
             )
-            self.conn.commit()
-
-            # Index relations into graph
             for rel in doc.relations:
-                self._add_relation(rel)
+                self._add_relation(rel, commit=False)
+            if commit:
+                self.conn.commit()
+                for rel in doc.relations:
+                    self._cache_relation(rel)
 
     def get_document(self, adl_id: str) -> ADLDocument | None:
         if self._degraded:
@@ -318,7 +343,8 @@ class WarmIndex:
         with self._lock:
             t0 = time.perf_counter()
             row = self.conn.execute(
-                "SELECT raw_json FROM documents WHERE adl_id = ?", (adl_id,)
+                "SELECT raw_json FROM documents WHERE adl_id = ? AND (? IS NULL OR tenant_id=?)",
+                (adl_id, self.tenant_id, self.tenant_id),
             ).fetchone()
             elapsed = time.perf_counter() - t0
             self._last_query_time = elapsed
@@ -338,6 +364,14 @@ class WarmIndex:
     def delete_document(self, adl_id: str, tenant_id: str | None = None) -> None:
         tid = tenant_id or self.tenant_id
         with self._lock:
+            if (
+                tid is not None
+                and not self.conn.execute(
+                    "SELECT 1 FROM documents WHERE adl_id=? AND tenant_id=?", (adl_id, tid)
+                ).fetchone()
+            ):
+                return
+            self.conn.execute("DELETE FROM document_versions WHERE concept_id=?", (adl_id,))
             if tid is not None:
                 self.conn.execute(
                     "DELETE FROM documents WHERE adl_id = ? AND tenant_id = ?",
@@ -363,122 +397,162 @@ class WarmIndex:
     # Event storage (append-only audit log)
     # ------------------------------------------------------------------
 
-    def _store_events(self, chain: EventChain, tenant_id: str | None = None) -> None:
-        """Persist every event in an EventChain. Thread-safe."""
+    def _store_events(
+        self,
+        chain: EventChain,
+        tenant_id: str | None = None,
+        *,
+        commit: bool = True,
+        verified_prefix: bool = False,
+    ) -> None:
+        """Append to a verified prefix. Rebuild the hot tail after compaction or migration."""
         tid = tenant_id or self.tenant_id
         with self._lock:
-            for event in chain.events:
-                self.conn.execute(
-                    """
-                    INSERT OR REPLACE INTO events
-                    (event_id, concept_id, event_type, actor, reasoning,
-                     timestamp, previous_event_id, prev_hash, hash,
-                     payload_json, synthetic, tenant_id)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
+            try:
+                start = 0
+                if verified_prefix:
+                    rows = self.conn.execute(
+                        """SELECT event_id,position FROM events
+                        WHERE concept_id=? AND tenant_id IS ? ORDER BY position,rowid""",
+                        (chain.concept_id, tid),
+                    )
+                    for event_id, position in rows:
+                        if (
+                            position != start
+                            or start >= len(chain)
+                            or chain[start].event_id != event_id
+                        ):
+                            start = 0
+                            break
+                        start += 1
+                    rows.close()
+                if not start:
+                    self.conn.execute(
+                        "DELETE FROM events WHERE concept_id=? AND tenant_id IS ?",
+                        (chain.concept_id, tid),
+                    )
+                self.conn.executemany(
+                    """INSERT INTO events
+                       (event_id,concept_id,event_type,actor,reasoning,timestamp,previous_event_id,
+                        prev_hash,hash,payload_json,synthetic,tenant_id,signature,proof_json,position)
+                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     (
-                        event.event_id,
-                        event.concept_id,
-                        event.event_type.value,
-                        event.actor,
-                        event.reasoning,
-                        event.timestamp,
-                        event.previous_event_id,
-                        event._prev_hash,
-                        event.hash,
-                        json.dumps(event.payload, default=str),
-                        1 if event.payload.get("synthetic", False) else 0,
-                        tid,
+                        (
+                            e.event_id,
+                            e.concept_id,
+                            e.event_type.value,
+                            e.actor,
+                            e.reasoning,
+                            e.timestamp,
+                            e.previous_event_id,
+                            e._prev_hash,
+                            e.hash,
+                            json.dumps(e.payload, default=str),
+                            int(bool(e.payload.get("synthetic"))),
+                            tid,
+                            e.signature,
+                            json.dumps(e.proof) if e.proof is not None else None,
+                            i,
+                        )
+                        for i, e in enumerate(chain.events[start:], start)
                     ),
                 )
-            self.conn.commit()
+                if commit:
+                    self.conn.commit()
+            except Exception:
+                if commit:
+                    self.conn.rollback()
+                raise
 
-    def load_event_chain(self, concept_id: str) -> EventChain | None:
-        """Reconstruct an EventChain from the events table. Thread-safe."""
+    def _read_events(self, concept_id: str) -> list[Event]:
         with self._lock:
             rows = self.conn.execute(
-                """
-                SELECT event_id, event_type, actor, reasoning, timestamp,
-                       previous_event_id, prev_hash, hash, payload_json, synthetic
-                FROM events
-                WHERE concept_id = ?
-                ORDER BY timestamp ASC
-                """,
-                (concept_id,),
-            ).fetchall()
-
-        if not rows:
-            return None
-
-        chain = EventChain(concept_id=concept_id)
-        for row in rows:
-            event = Event(
-                event_id=row["event_id"],
-                concept_id=concept_id,
-                event_type=EventType(row["event_type"]),
-                actor=row["actor"] or "system",
-                reasoning=row["reasoning"] or "",
-                timestamp=row["timestamp"],
-                previous_event_id=row["previous_event_id"],
-                hash=row["hash"] or "",
-                payload=json.loads(row["payload_json"]) if row["payload_json"] else {},
+                """SELECT * FROM events WHERE concept_id=? AND (? IS NULL OR tenant_id=?)
+                ORDER BY position, rowid""",
+                (concept_id, self.tenant_id, self.tenant_id),
             )
-            # Restore prev_hash (PrivateAttr) manually
-            object.__setattr__(event, "_prev_hash", row["prev_hash"] or "")
-            chain.append(event)
+            events = []
+            legacy = False
+            for row in rows:
+                legacy |= row["position"] is None
+                if not row["hash"]:
+                    raise ADLMemoryError("Missing stored event hash")
+                event = Event(
+                    event_id=row["event_id"],
+                    concept_id=concept_id,
+                    event_type=EventType(row["event_type"]),
+                    actor=row["actor"],
+                    reasoning=row["reasoning"] or "",
+                    timestamp=row["timestamp"],
+                    previous_event_id=row["previous_event_id"],
+                    hash=row["hash"],
+                    payload=json.loads(row["payload_json"] or "{}"),
+                    signature=row["signature"] or "",
+                    proof=json.loads(row["proof_json"]) if row["proof_json"] else None,
+                )
+                event._prev_hash = row["prev_hash"] or ""
+                events.append(event)
+            if legacy:
+                events.sort(
+                    key=lambda event: (
+                        instant(event.timestamp),
+                        event.previous_event_id is not None,
+                    )
+                )
+            return events
 
+    def load_event_chain(self, concept_id: str) -> EventChain | None:
+        events = self._read_events(concept_id)
+        if not events:
+            return None
+        if self.cold is not None:
+            events = self.cold.expand(events)
+        chain = EventChain.from_stored(concept_id, events)
+        if self.cold is not None and not chain.verify_expanded():
+            raise ADLMemoryError("Invalid persisted event stream")
         return chain
 
     def get_history(self, concept_id: str) -> list[dict]:
-        """Return full event history as plain dicts. Thread-safe."""
         chain = self.load_event_chain(concept_id)
-        if chain is None:
-            return []
-        return chain.history()
+        return chain.history() if chain else []
 
     def get_version_at(self, concept_id: str, timestamp: str) -> ADLDocument | None:
-        """
-        Reconstruct the document state as it existed *at or before* the
-        given ISO timestamp by replaying events up to that point.
-        """
-        chain = self.load_event_chain(concept_id)
-        if chain is None:
-            return None
-
-        # Filter events up to the cutoff timestamp
-        cutoff_events = [e for e in chain.events if e.timestamp <= timestamp]
-        if not cutoff_events:
-            return None
-
-        replay = EventChain(concept_id=concept_id)
-        for e in cutoff_events:
-            replay.append(e)
-
-        # Derive front matter from replayed chain
+        """Use only the visible prefix and a document saved against a head in that prefix."""
         from .models import ADLFrontMatter, ADLType
 
-        # We need identity fields to rebuild front matter; fall back to
-        # the latest stored document snapshot for identity constants.
-        latest_doc = self.get_document(concept_id)
-        identity = (
-            latest_doc.front_matter.identity_dict()
-            if latest_doc
-            else {"scope": "public", "domain": ""}
-        )
-
-        # Determine adl_type from first snapshot event or default to CONCEPT
-        adl_type = ADLType.CONCEPT
-        for e in replay.events:
-            if e.event_type == EventType.SNAPSHOT and "adl_type" in e.payload:
-                adl_type = ADLType(e.payload["adl_type"])
-                break
-
-        fm = ADLFrontMatter.from_chain(replay, adl_type, identity)
-        return ADLDocument(front_matter=fm)
+        cutoff = instant(timestamp)
+        with self.read_snapshot():
+            chain = self.load_event_chain(concept_id)
+            if not chain:
+                return None
+            visible = [e for e in chain if instant(e.timestamp) <= cutoff]
+            if not visible:
+                return None
+            replay = EventChain.from_stored(concept_id, visible)
+            heads = {
+                row[0]
+                for row in self.conn.execute(
+                    "SELECT head_id FROM document_versions WHERE concept_id=?", (concept_id,)
+                )
+            }
+            head = next((e for e in reversed(visible) if e.event_id in heads), None)
+            if head:
+                row = self.conn.execute(
+                    "SELECT raw_json FROM document_versions WHERE concept_id=? AND head_id=?",
+                    (concept_id, head.event_id),
+                ).fetchone()
+                doc = ADLDocument.model_validate_json(row[0])
+                doc._event_chain = replay
+                doc.refresh_snapshot(replay)
+                return doc
+            identity = visible[0].payload
+            adl_type = ADLType(identity.get("adl_type", "concept"))
+            fm = ADLFrontMatter.from_chain(replay, adl_type, identity)
+            return ADLDocument(front_matter=fm, event_chain=replay)
 
     # Relation graph
 
-    def _add_relation(self, rel: ADLRelationBlock) -> None:
+    def _add_relation(self, rel: ADLRelationBlock, *, commit: bool = True) -> None:
         self.conn.execute(
             """
             INSERT OR IGNORE INTO relations (source, predicate, target, confidence)
@@ -486,8 +560,11 @@ class WarmIndex:
             """,
             (rel.source, rel.relation, rel.target, rel.confidence),
         )
-        self.conn.commit()
+        if commit:
+            self.conn.commit()
+            self._cache_relation(rel)
 
+    def _cache_relation(self, rel: ADLRelationBlock) -> None:
         # The graph is either None (unavailable — SQL path serves queries) or
         # a live mirror of the relations table.  ``is not None`` (not
         # truthiness) is the guard: an empty-but-live graph must still
@@ -676,6 +753,7 @@ class ADLMemory:
         self.tenant_id = tenant_id
         self.cold_threshold = cold_threshold
         self.cold = ColdStorage(cold_base_dir) if cold_base_dir else ColdStorage()
+        self.warm.cold = self.cold
         self.vector_index = vector_index
 
     def _index_vector(self, doc: ADLDocument) -> None:
@@ -693,107 +771,171 @@ class ADLMemory:
             pass
 
     def store(self, doc: ADLDocument) -> None:
-        """Store a document in all tiers."""
-        # Attach tenant_id if set
-        if self.tenant_id is not None and not hasattr(doc, "_tenant_id"):
-            object.__setattr__(doc, "_tenant_id", self.tenant_id)
-        # Hot: skeleton only
-        self.hot.put(doc.to_skeleton())
-        # Warm: full document + relations
-        self.warm.insert_document(doc, tenant_id=self.tenant_id)
-        # Vector tier (optional)
-        self._index_vector(doc)
+        """Ordinary saves must also retain the events behind the snapshot."""
+        self.store_with_events(doc)
 
-    def _maybe_archive(self, doc: ADLDocument, chain: EventChain) -> bool:
-        """Archive *chain* to cold storage if it exceeds the configured threshold.
-
-        Falls back to uncompressed JSONL if compressed zstd+msgpack is unavailable.
-        Returns True if an archive was performed.
-        """
-        if not self.cold_threshold or len(chain) <= self.cold_threshold:
+    def _maybe_archive(
+        self, doc: ADLDocument, chain: EventChain, *, versioned: bool = False
+    ) -> bool:
+        """Compact only after *new* hot events exceed the threshold."""
+        marker = self.cold.marker(chain.events)
+        already = (
+            marker.payload["archived_count"]
+            if marker and len(chain) > 1 and chain[1].previous_event_id == chain[0].event_id
+            else 0
+        )
+        if (
+            not self.cold_threshold
+            or len(chain) - already <= max(11, self.cold_threshold)
+            or (marker and marker.event_id == chain[-1].event_id)
+        ):
             return False
-
         try:
-            archive_event = self.cold.archive(chain, keep_last_n=10, compressed=True)
+            archived = self.cold.archive(
+                chain, keep_last_n=10, compressed=True, versioned=versioned
+            )
         except ImportError:
-            # Scale extras missing — fall back to standard-library JSONL archive.
-            archive_event = self.cold.archive(chain, keep_last_n=10, compressed=False)
-
-        if archive_event is not None:
+            archived = self.cold.archive(
+                chain, keep_last_n=10, compressed=False, versioned=versioned
+            )
+        if archived is not None:
             doc.refresh_snapshot(chain)
             return True
         return False
 
-    def store_with_events(self, doc: ADLDocument) -> None:
-        """Store document snapshot *and* its full event chain for audit."""
-        if self.tenant_id is not None and not hasattr(doc, "_tenant_id"):
-            object.__setattr__(doc, "_tenant_id", self.tenant_id)
+    @staticmethod
+    def _reimport(
+        previous: EventChain, prior: ADLDocument, saved: ADLDocument, incoming: EventChain
+    ) -> EventChain:
+        """Treat a newly parsed document as an import, never a replacement history."""
+        if (
+            not previous[0].payload.get("synthetic")
+            or prior.scope != saved.scope
+            or prior.front_matter.adl_type != saved.front_matter.adl_type
+            or any(not e.payload.get("synthetic") for e in incoming)
+        ):
+            raise ADLMemoryError("Cannot replace authoritative history with a document import")
+        saved.front_matter.created_at = prior.front_matter.created_at
+        saved.front_matter.updated_at = prior.front_matter.updated_at
+        if saved.model_dump(mode="json") == prior.model_dump(mode="json"):
+            return previous
+        known = {
+            (e.event_type, e.actor, json.dumps(e.payload, sort_keys=True))
+            for e in previous
+            if e.payload.get("synthetic")
+        }
+        for event in incoming:
+            if (
+                event.event_type != EventType.SNAPSHOT
+                and (event.event_type, event.actor, json.dumps(event.payload, sort_keys=True))
+                in known
+            ):
+                continue
+            previous.append(event)
+        saved.refresh_snapshot(previous)
+        return previous
+
+    def store_with_events(self, doc: ADLDocument, *, relocate: bool = False) -> None:
+        """Publish a coherent snapshot, version and hot tail in one SQLite transaction.
+
+        Prepare a separate immutable cold generation before publishing its pointer.
+        An interrupted write can leave an unreferenced file but never replaces the
+        previous generation. An outdated writer must reload and reapply its change.
+        Set relocate=True for a fully expanded transfer to a new destination.
+        The recipient never needs to open files named by the sender.
+        """
+        imported = doc._event_chain is None
         chain = doc.event_chain
-        self._maybe_archive(doc, chain)
-        self.hot.put(doc.to_skeleton())
-        self.warm.insert_document(doc, tenant_id=self.tenant_id)
-        self.warm._store_events(chain, tenant_id=self.tenant_id)
-        # Vector tier (optional)
-        self._index_vector(doc)
+        if not chain or chain.concept_id != doc.adl_id:
+            raise ADLMemoryError("Missing or mismatched event history")
+        tid = self.tenant_id or getattr(doc, "_tenant_id", None)
+        with self.warm._lock, chain._events_lock:
+            events = chain.events if relocate else self.cold.expand(chain.events)
+            working = EventChain.from_stored(doc.adl_id, events)
+            if not working.verify_expanded():
+                raise ADLMemoryError("Cannot publish an invalid history")
+            saved = doc.model_copy(update={"front_matter": doc.front_matter.model_copy(deep=True)})
+            saved.refresh_snapshot(working)
+            conn = self.warm.conn
+            with conn:
+                conn.execute("BEGIN IMMEDIATE")
+                owner = conn.execute(
+                    "SELECT tenant_id,raw_json FROM documents WHERE adl_id=?", (doc.adl_id,)
+                ).fetchone()
+                if owner is not None and owner[0] != tid:
+                    raise ADLMemoryError("Document belongs to a different tenant")
+                previous = self.warm.load_event_chain(doc.adl_id)
+                if relocate and (owner or previous):
+                    raise ADLMemoryError("Transfer destination already contains this stream")
+                if previous and events[: len(previous)] != previous.events:
+                    if not imported or owner is None:
+                        raise ADLMemoryError("Divergent event history. Reload before updating.")
+                    working = self._reimport(
+                        previous, ADLDocument.model_validate_json(owner[1]), saved, working
+                    )
+                    events = working.events
+                if (
+                    previous
+                    and not imported
+                    and len(previous) == len(events)
+                    and owner is not None
+                    and json.loads(owner[1]) != saved.model_dump(mode="json")
+                ):
+                    # A document-only edit still needs its own historical boundary.
+                    working.append(
+                        Event(
+                            concept_id=doc.adl_id,
+                            event_type=EventType.SNAPSHOT,
+                            actor="storage",
+                            payload={"document_revision": True},
+                        )
+                    )
+                    events.append(working[-1])
+                    saved.refresh_snapshot(working)
+                if relocate and self.cold.marker(events):
+                    # Publish a local generation without changing any preceding link.
+                    self.cold.archive(
+                        working, keep_last_n=min(10, len(events) - 2), versioned=True, expanded=True
+                    )
+                    saved.refresh_snapshot(working)
+                    archived = True
+                else:
+                    archived = self._maybe_archive(saved, working, versioned=True)
+                if not archived:
+                    marker = self.cold.marker(events)
+                    if marker:
+                        working._events = [
+                            events[0],
+                            *events[1 + marker.payload["archived_count"] :],
+                        ]
+                self.warm._store_events(
+                    working, tid, commit=False, verified_prefix=bool(previous) and not archived
+                )
+                conn.execute(
+                    "INSERT OR IGNORE INTO document_versions(concept_id,head_id,raw_json) VALUES(?,?,?)",
+                    (doc.adl_id, working[-1].event_id, saved.model_dump_json()),
+                )
+                self.warm.insert_document(saved, tenant_id=tid, commit=False)
+            if archived:
+                events.append(working[-1])
+            if imported or archived or len(chain) != len(events):
+                chain._events = events
+                chain._rebuild_crdt_caches()
+            doc.front_matter.created_at = saved.front_matter.created_at
+            if tid is not None:
+                object.__setattr__(doc, "_tenant_id", tid)
+            doc.refresh_snapshot(chain)
+            self.hot.put(doc.to_skeleton())
+            for rel in doc.relations:
+                self.warm._cache_relation(rel)
+            self._index_vector(doc)
 
     def _load_hot_events_raw(self, concept_id: str) -> list[Event]:
-        """Load the hot events from Warm storage without re-linking hashes."""
-        rows = self.warm.conn.execute(
-            """
-            SELECT event_id, event_type, actor, reasoning, timestamp,
-                   previous_event_id, prev_hash, hash, payload_json
-            FROM events
-            WHERE concept_id = ?
-            ORDER BY timestamp ASC
-            """,
-            (concept_id,),
-        ).fetchall()
-
-        events: list[Event] = []
-        for row in rows:
-            event = Event(
-                event_id=row["event_id"],
-                concept_id=concept_id,
-                event_type=EventType(row["event_type"]),
-                actor=row["actor"] or "system",
-                reasoning=row["reasoning"] or "",
-                timestamp=row["timestamp"],
-                previous_event_id=row["previous_event_id"],
-                hash=row["hash"] or "",
-                payload=json.loads(row["payload_json"]) if row["payload_json"] else {},
-            )
-            object.__setattr__(event, "_prev_hash", row["prev_hash"] or "")
-            events.append(event)
-        return events
+        return self.warm._read_events(concept_id)
 
     def retrieve_chain(self, adl_id: str) -> EventChain | None:
-        """Retrieve the full event chain, merging Warm hot events with Cold archive."""
-        hot_events = self._load_hot_events_raw(adl_id)
-        if not hot_events:
-            return None
-
-        try:
-            archived = self.cold.unarchive(adl_id)
-        except FileNotFoundError:
-            archived = []
-
-        if not archived:
-            chain = EventChain(concept_id=adl_id)
-            with chain._events_lock:
-                chain._events = list(hot_events)
-                chain._invalidate_caches()
-                chain._rebuild_crdt_caches()
-            return chain
-
-        # Reconstruct full chronological order:
-        # genesis + archived middle + hot tail (which ends with the ARCHIVE event)
-        full_events = [hot_events[0]] + archived + hot_events[1:]
-        chain = EventChain(concept_id=adl_id)
-        with chain._events_lock:
-            chain._events = full_events
-            chain._invalidate_caches()
-            chain._rebuild_crdt_caches()
-        return chain
+        """Reconstruct from the exact archive generation named by the durable tail."""
+        return self.warm.load_event_chain(adl_id)
 
     def history(self, adl_id: str) -> list[dict]:
         """Return full event history for a capability."""
@@ -805,7 +947,14 @@ class ADLMemory:
 
     def retrieve(self, adl_id: str) -> ADLDocument | None:
         """Retrieve full document from Warm layer."""
-        return self.warm.get_document(adl_id)
+        with self.warm.read_snapshot():
+            doc = self.warm.get_document(adl_id)
+            if doc:
+                chain = self.retrieve_chain(adl_id)
+                if chain:
+                    doc._event_chain = chain
+                    doc.refresh_snapshot(chain)
+            return doc
 
     def delete(self, adl_id: str) -> None:
         """Remove from all tiers."""

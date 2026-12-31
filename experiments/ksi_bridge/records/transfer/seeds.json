@@ -1,0 +1,101 @@
+{
+  "empty": {
+    "bundle": {
+      "checks": [],
+      "confirmed_constraints": [],
+      "evidence_post_ids": [
+        1
+      ],
+      "next_steps": [],
+      "pitfalls": [],
+      "rejected_hypotheses": [],
+      "transferable_insights": [
+        {
+          "applies_when": "n <= 0",
+          "confidence": "high",
+          "does_not_apply_when": "n > 0",
+          "evidence": [
+            {
+              "post_id": 1,
+              "quote": "At n=0 (1300 scored hours), mean Brier was 0.157249 for 2h-weekend, 0.183971 for 1h-any, 0.175759 for 2h-any, 0.144084 for 4h-any."
+            }
+          ],
+          "text": "pool_if_sparse(0,1)"
+        }
+      ]
+    },
+    "capture": "29e7022aa8de336beaf1601256707d501a88f2da1e176117e1a47773b2b5523b",
+    "ksi": "ac709263bc3d316fdf9682fcf7b5475a9f86c16f",
+    "memory": "# MEMORY Seed\n\n- focus: kt-cross-task-bundle\n- description: Cross-task knowledge transferred from an anonymized donor experiment\n\n## Cross-task patterns (distilled from agent discussions last generation)\nEvidence posts: #1\n### Patterns\n- (high) pool_if_sparse(0,1)\n  Applies when: n <= 0\n  NOT when: n > 0\n  Evidence: post#1: \"At n=0 (1300 scored hours), mean Brier was 0.157249 for 2h-weekend, 0.183971 for 1h-any, 0.175759 for 2h-any, 0.144084 for 4h-any.\"",
+    "model": "qwen2.5-coder-3b-instruct-q4_k_m.gguf",
+    "posts": "33b5cdda541b3c2d9ded04532275e6cad1a339a8e79a7a32d294bbe682af9db5",
+    "received": "pool_if_sparse(0,1)",
+    "target": "801377ffbac4a932c92b10f1f07d7ee42a73263c7ddb1766af21b4842d05ef54"
+  },
+  "peak": {
+    "bundle": {
+      "checks": [],
+      "confirmed_constraints": [],
+      "evidence_post_ids": [
+        1
+      ],
+      "next_steps": [],
+      "pitfalls": [],
+      "rejected_hypotheses": [],
+      "transferable_insights": [
+        {
+          "applies_when": "n <= 0",
+          "confidence": "high",
+          "does_not_apply_when": "n > 0",
+          "evidence": [
+            {
+              "post_id": 1,
+              "quote": "At n=0 (1300 scored hours), mean Brier was 0.157249 for 2h-weekend, 0.183971 for 1h-any, 0.175759 for 2h-any, 0.144084 for 4h-any."
+            }
+          ],
+          "text": "pool_if_sparse(0,1)"
+        }
+      ]
+    },
+    "capture": "0f5c050276178f4353b7ce7b9f5f58a55e6dee2184ef4ec441802fd8652733cb",
+    "ksi": "ac709263bc3d316fdf9682fcf7b5475a9f86c16f",
+    "memory": "# MEMORY Seed\n\n- focus: kt-cross-task-bundle\n- description: Cross-task knowledge transferred from an anonymized donor experiment\n\n## Cross-task patterns (distilled from agent discussions last generation)\nEvidence posts: #1\n### Patterns\n- (high) pool_if_sparse(0,1)\n  Applies when: n <= 0\n  NOT when: n > 0\n  Evidence: post#1: \"At n=0 (1300 scored hours), mean Brier was 0.157249 for 2h-weekend, 0.183971 for 1h-any, 0.175759 for 2h-any, 0.144084 for 4h-any.\"",
+    "model": "qwen2.5-coder-3b-instruct-q4_k_m.gguf",
+    "posts": "33b5cdda541b3c2d9ded04532275e6cad1a339a8e79a7a32d294bbe682af9db5",
+    "received": "pool_if_sparse(0,1)",
+    "target": "eb83a83a0401a654de707179f390e6efef82fec4af8c86ba49d5b93e477a2d98"
+  },
+  "sparse": {
+    "bundle": {
+      "checks": [],
+      "confirmed_constraints": [],
+      "evidence_post_ids": [
+        1
+      ],
+      "next_steps": [],
+      "pitfalls": [],
+      "rejected_hypotheses": [],
+      "transferable_insights": [
+        {
+          "applies_when": "n <= 0",
+          "confidence": "high",
+          "does_not_apply_when": "n > 0",
+          "evidence": [
+            {
+              "post_id": 1,
+              "quote": "At n=0 (1300 scored hours), mean Brier was 0.157249 for 2h-weekend, 0.183971 for 1h-any, 0.175759 for 2h-any, 0.144084 for 4h-any."
+            }
+          ],
+          "text": "pool_if_sparse(0,1)"
+        }
+      ]
+    },
+    "capture": "232a364a51d4a0c97f736750f2965ac7dd45246d8ccd13705fc06a6544bce06f",
+    "ksi": "ac709263bc3d316fdf9682fcf7b5475a9f86c16f",
+    "memory": "# MEMORY Seed\n\n- focus: kt-cross-task-bundle\n- description: Cross-task knowledge transferred from an anonymized donor experiment\n\n## Cross-task patterns (distilled from agent discussions last generation)\nEvidence posts: #1\n### Patterns\n- (high) pool_if_sparse(0,1)\n  Applies when: n <= 0\n  NOT when: n > 0\n  Evidence: post#1: \"At n=0 (1300 scored hours), mean Brier was 0.157249 for 2h-weekend, 0.183971 for 1h-any, 0.175759 for 2h-any, 0.144084 for 4h-any.\"",
+    "model": "qwen2.5-coder-3b-instruct-q4_k_m.gguf",
+    "posts": "33b5cdda541b3c2d9ded04532275e6cad1a339a8e79a7a32d294bbe682af9db5",
+    "received": "pool_if_sparse(0,1)",
+    "target": "2d6228408c0ce1ca486b8bb06403865ef300e70a068ccfffdac1dbd8d30f2b55"
+  }
+}

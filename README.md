@@ -1,47 +1,37 @@
-# Relay
+# Relay · Experience handover
 
-Relay studies how AI agents pass on what they learn. When one agent revises a method after a failure, can the next agent use that revision to make better decisions with the same time and data?
+[Main project](https://github.com/sunnyang1/Relay) · [Research index](https://github.com/sunnyang1/Relay/tree/main/research) · [中文导读](#中文导读)
 
-FIDES is the Python framework for proposing, evaluating and governing changes to an agent system. A candidate can change a policy or a piece of code. An independent evaluator checks it against recorded scenarios, and the governance layer records the evidence and approvals behind each accepted revision.
+**Can a successor tell which parts of a previous agent's work are still useful?** This research branch combines three lines of work on the same Python baseline. It preserves offline demonstrations, experimental code, derived evidence and tests. Use [main](https://github.com/sunnyang1/Relay/tree/main) for the standard runtime.
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Evaluation guide](docs/fides_eval_v0_1.md) · [Rust kernel](https://github.com/sunnyang1/agentrsi-core) · [CI](https://github.com/sunnyang1/Relay/actions/workflows/ci.yml)
+| Track | What to try | What to check |
+| --- | --- | --- |
+| Experience ledger | [Run a handover](examples/experience_handover.py) and [inspect corrections](docs/ADL-EXPERIENCE.zh-CN.md) | A corrected fact should change future decisions without changing the earlier record. |
+| KSI and model changes | [Bridge](experiments/ksi_bridge/README.md) · [CLINC150 study](experiments/continuity/README.md) · [Attribution and replay](experiments/continuity/REPLAY.zh-CN.md) | A simple classifier using verified examples beat handing down the old assignment of work to a weaker model. Recheck the division of work when the executor changes. |
+| Recursive selection | [Forecasts](experiments/rsi/README.zh-CN.md) · [Held-out successors](experiments/rsi_transfer/PROTOCOL.zh-CN.md) · [Limits](docs/RELAY-RESEARCH-DECISION.zh-CN.md) | Three ways of selecting the next rule chose the same rule in the primary comparison. An additional benefit of recursive selection remains unproven. |
 
-## Current status · 2026-12-25
+## Run the offline example
 
-**What ships on `main`.** The Python package is `adl_lite`. The [kernel adapter](adl_lite/kernel_authority.py) expects the Rust v8 migration contract. The Python implementation now separates events, evidence, retrieval, storage and data interchange. [RealFix](experiments/realfix/) separates task selection, edit validation, execution and scoring. The [path and dependency study](docs/path_contracts_evaluation_zh.md) documents why keeping compatibility imports matters for code search.
+In a fresh Python 3.12 environment at this branch's root, choose an output directory that does not exist. The example uses local records and requires no model key.
 
-**What we are testing.** How much model work does it take to deliver one independently verified change? The proposed workflow lets software locate definitions, apply edits and run tests. The model handles ambiguous requirements and code changes. A second call needs a reason, such as a missing business rule or a new counterexample. We count failed attempts in the cost of a successful delivery.
+```bash
+python -m pip install -e ".[dev]"
+python -m examples.experience_handover relay-demo
+python -m pytest -q tests/test_experience.py tests/test_experience_integrity.py tests/test_ksi_bridge.py tests/test_ksi_transfer.py tests/test_continuity.py tests/test_continuity_archive.py tests/test_rsi_editors.py
+```
 
-| Development study | Observation | Decision |
-|---|---|---|
-| RealFix P0-10 and calibration RC01 | All four strategies passed 0 of 8 ordinary tasks under each of three scoring rules. The additional property or configuration lookup fired in 0 of 18 candidates. | The extra lookup never changed the input relative to static tracking. Its benefit remains unknown. Keep the default policy unchanged. |
-| FAE-01 · edit submission | 30 of 42 code replies had inconsistent diff hunk counts. | Compare strict diffs with exact text replacements applied by the program. Score both application and final behavior. |
-| FAE-02 · acceptance boundary | In a retrospective check, testing at the outer entry point changed 5 of 40 submitted patch results from failure to pass. | Specify the public entry point before generating answers. Keep the original scores. |
-| FAE-03 · review | Of 48 reviews, 47 kept the draft. One corrected a minutes-to-seconds conversion that lint missed. | Test when a behavioral check should trigger review, and sample cases that would otherwise skip it. |
-| FAE-04 · evidence selection | Compared with reading four ranked files, adaptive reading lowered estimated cost per successful change by 17.2% for DeepSeek and raised it by 18.2% for Kimi. | Both models' net gains in successful edits came from one of six task families. Include a single call with all available files as a baseline for small tasks. |
+On 2026-12-31 the seven modules above passed 101 tests together. Full study replays have additional inputs. See the linked protocols for data sources, versions and directory conventions. The [KSI implementation](https://github.com/recursive-knowledge/KSI) and model weights are separate projects. The test run did not regenerate model predictions.
 
-These are local development observations. RC01 replayed existing records without generating new answers. The 12 reserved RealFix tasks remain unscored. The [evaluation gates](experiments/status.json) record G0 and G1 as met and G2 and G3 as pending. The studies above do not establish a production cost saving or a held-out repair rate.
+## 中文导读
 
-**Next work.** RC02 checks whether the selector changes evidence under equal edit permissions. FLOW01 prototypes a shorter edit and verification workflow. EVAL01 tests shared evaluation checks across experiments. These are offline studies. Their outcomes will inform the next model trials.
+此分支保留三项交接研究的代码与衍生记录。先运行上方示例，查看更正前后同一条经验如何影响后续判断。再对照[交接结果](experiments/experience/README.zh-CN.md)、[更换模型后的检验](experiments/continuity/HANDOFF.zh-CN.md)和[递归选择的复核](experiments/rsi/review/BOUNDS.zh-CN.md)。前任的案例可能继续有用，前任与工具之间的原有分工需要重新检验。保存建议本身不授予执行权限。
 
-<details>
-<summary>Earlier development pilots · 2026-12-22</summary>
+## Snapshot provenance
 
-A paired pilot on six known issues found one additional repair that passed the upstream tests locally. The main branch uses the [v8 kernel adapter](adl_lite/kernel_authority.py) and retains its default selection policy. The experiment ran in a separate working copy on `experiment/phase2-verification` starting at `9d8a9de`.
+This integrated tree starts at [Relay bb8264f](https://github.com/sunnyang1/Relay/commit/bb8264fb93eb63f2ef9c2bfab1eb637b879d2439). It takes the committed changes from the experience ledger (`778c257`), the KSI and continuity study (`07c0a6e`), and recursive selection (`787c730`). Those IDs refer to the original local worktrees. This branch combines their files in one snapshot with a shared README. Subsequent uncommitted experiments remain outside the snapshot.
 
-| Evidence | Result | Scope |
-|---|---|---|
-| [RealFix gates](experiments/status.json) | G0 and G1 met. G2 and G3 have not started. | The [G1 baseline](experiments/results/g1-head-supervised-summary-high.json) solved 3, 2 and 3 of the same six development tasks on three runs at `9534bd5`. The governed search comparison remains open. |
-| Historical replay on the experiment branch | At eight files and matched per-file character caps, 12 of 30 tasks showed at least one complete reference edit block, up from 6. | File hits stayed at 23 of 30. Only 2 of 36 insertion sites were covered. |
-| Six paired development issues | The original and focused contexts yielded 0/6 and 3/6 passes on preregistered checks. Local upstream tests confirmed 0/6 and 1/6. | Only xarray 3151 cleared both layers. The small, deliberately selected sample and different dependency images limit generalization. |
-| Additional checks on the same issues | The xarray 3151 submission passed all 216 follow-up cases twice. A deliberately defective control missed 8. Three more synthetic faults in tasks with two abstentions each failed a pre-existing check. | These are diagnostic inputs for existing tasks. The six paired scores are unchanged. |
-| Exploratory structural selection | At eight files, complete insertion sites rose from 2/36 to 9/36. Full-task visibility rose from 5/30 to 9/30. | The other 24 stayed at 4/24. The first reply on Sphinx 8595 passed the upstream target and 138 native tests twice. The empty guard list prevents strict scoring. |
-| Matplotlib 24637 follow-up | The first reply restored the SVG ID and passed the upstream target twice. A review test exposed incorrect grouping when a caller caught a child drawing error and reused the renderer. | A separate control closed the group in `finally` and passed that test. Nine incomplete guard names prevent strict scoring of the original reply. |
-| Review controls on two known tasks | Both deliberately defective patches passed all five original checks. Each failed one of seven expanded checks. | These examples motivate independent tests before candidate review. They do not estimate a general false acceptance rate. |
+---
 
-DeepSeek generated the paired replies. Kimi proposed tests before seeing candidates and reviewed anonymized alternatives after sealing. Two clean replays agreed on every test outcome. These earlier results came from a separate experimental working copy.
-
-</details>
 
 ## How a proposed change is evaluated
 

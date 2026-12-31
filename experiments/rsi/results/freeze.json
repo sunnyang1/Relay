@@ -1,0 +1,116 @@
+{
+  "automatic_activation": false,
+  "development_digest": "80fa66d2c78a2d4d0ba7378e917ebabfb07809cc1e1808c09b6ad4684a4e2e38",
+  "executable_inputs": "0fdaecdb8ca8177d6e581322daa9766c4a04e3fc935d64fefa715a31f13b61f9",
+  "head": "007dadec39072124254b9eb81721ff90cd7c7a6d4f6713564228d454fd88658f",
+  "mean_editor_errors": {
+    "a0-z0": [
+      13.316211613,
+      13.947295903
+    ],
+    "a0-z0.5": [
+      13.2748324982,
+      13.9412205331
+    ],
+    "a0-z1": [
+      13.2073841455,
+      14.1885451161
+    ],
+    "a0.25-z0": [
+      13.2491924784,
+      13.8951288128
+    ],
+    "a0.25-z0.5": [
+      13.2059050737,
+      13.8946815186
+    ],
+    "a0.25-z1": [
+      13.1537148178,
+      14.1066664485
+    ],
+    "a0.5-z0": [
+      13.1727730428,
+      13.8385466193
+    ],
+    "a0.5-z0.5": [
+      13.1562849617,
+      13.8613237041
+    ],
+    "a0.5-z1": [
+      13.1291657885,
+      14.0899969446
+    ],
+    "a0.75-z0": [
+      13.1149561958,
+      13.8374973789
+    ],
+    "a0.75-z0.5": [
+      13.1040817993,
+      13.8221594476
+    ],
+    "a0.75-z1": [
+      13.0946713985,
+      14.0304425457
+    ],
+    "a0.9-z0": [
+      13.0755949173,
+      13.8072274358
+    ],
+    "a0.9-z0.5": [
+      13.0814427041,
+      13.8713600851
+    ],
+    "a0.9-z1": [
+      13.0857282075,
+      14.0114570632
+    ]
+  },
+  "model_calls": 0,
+  "names": {
+    "G0": "a0-z0",
+    "G1": "a0.9-z0",
+    "G2": "a0.9-z0",
+    "fixed_selector": "a0.9-z0",
+    "pooled": "a0.9-z0"
+  },
+  "schema": "relay-rsi-01/1",
+  "selected": {
+    "G0": 0,
+    "G1": 12,
+    "G2": 12,
+    "fixed_selector": 12,
+    "pooled": 12
+  },
+  "training": {
+    "0": {
+      "actor": "A",
+      "assigned": "1bfb55766b4f97aa62a05dcb3a7d48d23bf3e2686982b9a77f7200c40e5e311d",
+      "distinct_edit_losses": 253512,
+      "distinct_series": 12072,
+      "editor_trials": 0,
+      "groups": 503,
+      "subsequent": 8048,
+      "visible": 4024
+    },
+    "1": {
+      "actor": "A",
+      "assigned": "dbfbec3f4176ff5d9c3aa1184a12172537a3cac1f88cb190b071a57b823e57cd",
+      "distinct_edit_losses": 251496,
+      "distinct_series": 11976,
+      "editor_trials": 22455,
+      "groups": 499,
+      "subsequent": 7984,
+      "visible": 3992
+    },
+    "2": {
+      "actor": "B",
+      "assigned": "b9a2e59f433ba8bda607ed69728cb458c7fd999fdfa1fcf487a55ef2f6f1bba4",
+      "distinct_edit_losses": 250992,
+      "distinct_series": 11952,
+      "editor_trials": 22410,
+      "groups": 498,
+      "subsequent": 7968,
+      "visible": 3984
+    }
+  }
+}

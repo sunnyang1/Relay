@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from .crdt import StatusOrder
-from .event_hot import Event, EventType
+from .event_hot import Event, EventType, instant, storage_marker
 
 
 class DiscoveryStatus(str, Enum):
@@ -136,15 +136,16 @@ class EventChain:
         self._cached_status: DiscoveryStatus = DiscoveryStatus.PROVISIONAL
         self._cached_status_order: int = 0
         self._cached_confidence: float = 0.0
+        self._cached_validators: dict[str, None] = {}
         # Incremental integrity cache: fingerprint of the verified prefix.
-        # Each entry is (event_id, stored hash, object id). Events are
-        # immutable, so content cannot change in place; the object id
+        # Each entry is (event_id, stored hash, object). Events are
+        # immutable, so content cannot change in place; object identity
         # additionally forces a full re-verification if an event object
         # is replaced by a forged copy carrying the same id and hash.
         # Only populated by a successful full verification of a long
         # chain; see verify_integrity().
         self._verified_len: int = 0
-        self._verified_fingerprint: list[tuple[str, str, int]] = []
+        self._verified_fingerprint: list[tuple[str, str, Event]] = []
         self._verified_seen_ids: set[str] = set()
         self._verified_last_dt: datetime | None = None
         self._events: list[Event] = []
@@ -152,15 +153,25 @@ class EventChain:
             for e in events:
                 self.append(e)
 
+    @classmethod
+    def from_stored(cls, concept_id: str, events: list[Event]) -> EventChain:
+        """Restore persisted linkage verbatim. No implicit repair or re-signing."""
+        chain = cls(concept_id)
+        chain._events = list(events)
+        for event in events:
+            object.__setattr__(event, "_attached", True)
+        chain._rebuild_crdt_caches()
+        return chain
+
     def append(self, event: Event) -> None:
         """Append an event, finalising its linkage fields in place.
 
         This is the single privileged writer for events: it sets
         ``previous_event_id``, ``_prev_hash``, the timestamp clamp and
         ``hash`` on the passed event via ``object.__setattr__`` (frozen
-        models reject normal assignment). Callers keep the same object,
-        now linked into the chain. Every other write path must build a
-        new event instead of mutating one.
+        models reject normal assignment). The first append finalises the
+        caller's object. Reusing an attached event forks a copy, including
+        when the reused event was the genesis of a different chain.
         """
         if event.concept_id != self.concept_id:
             raise ValueError(
@@ -168,16 +179,29 @@ class EventChain:
             )
         with self._events_lock:
             previous = self._events[-1] if self._events else None
+            if event.__dict__.get("_attached", False):
+                event = event.model_copy(deep=True)
+            object.__setattr__(event, "_attached", True)
             object.__setattr__(event, "previous_event_id", previous.event_id if previous else None)
             event._prev_hash = previous.hash if previous else ""
-            if previous:
-                object.__setattr__(event, "timestamp", max(event.timestamp, previous.timestamp))
+            if previous and self._parse_event_dt(event.timestamp) < self._parse_event_dt(
+                previous.timestamp
+            ):
+                object.__setattr__(event, "timestamp", previous.timestamp)
+            # Finalize under the writer lock. A failed finalizer must never
+            # expose a half-linked event or update a derived view.
             object.__setattr__(event, "hash", "")
             event.model_post_init(None)
             self._events.append(event)
             self._update_crdt_caches(event)
 
     def _update_crdt_caches(self, event: Event) -> None:
+        if event.event_type == EventType.EVIDENCE:
+            return
+        if storage_marker(event.event_type, event.payload):
+            return
+        if event.event_type == EventType.VALIDATE:
+            self._cached_validators[event.actor] = None
         type_to_status = {
             EventType.REGISTER: DiscoveryStatus.PROVISIONAL,
             EventType.VALIDATE: DiscoveryStatus.VALIDATED,
@@ -201,15 +225,17 @@ class EventChain:
         self._cached_status = DiscoveryStatus.PROVISIONAL
         self._cached_status_order = 0
         self._cached_confidence = 0.0
+        self._cached_validators.clear()
         self._invalidate_verify_cache()
 
     def _invalidate_verify_cache(self) -> None:
         """Drop the incremental integrity cache so the next
         :meth:`verify_integrity` call re-verifies the whole chain."""
-        self._verified_len = 0
-        self._verified_fingerprint = []
-        self._verified_seen_ids = set()
-        self._verified_last_dt = None
+        with self._cache_lock:
+            self._verified_len = 0
+            self._verified_fingerprint = []
+            self._verified_seen_ids = set()
+            self._verified_last_dt = None
 
     def _rebuild_crdt_caches(self) -> None:
         """Recompute the derived caches from the current ``_events`` list."""
@@ -250,6 +276,8 @@ class EventChain:
             EventType.ARCHIVE: DiscoveryStatus.ARCHIVED,
         }
         for event in self._events:
+            if storage_marker(event.event_type, event.payload):
+                continue
             if event.event_type in type_to_status:
                 status = type_to_status[event.event_type]
                 order = StatusOrder[status.name.upper()].value
@@ -274,9 +302,7 @@ class EventChain:
 
     @property
     def validators(self) -> list[str]:
-        return list(
-            dict.fromkeys(e.actor for e in self._events if e.event_type == EventType.VALIDATE)
-        )
+        return list(self._cached_validators)
 
     @property
     def created_at(self) -> str:
@@ -292,7 +318,7 @@ class EventChain:
 
     def _parse_event_dt(self, ts: str) -> datetime:
         try:
-            return datetime.fromisoformat(ts)
+            return instant(ts)
         except (ValueError, TypeError):
             return datetime.min.replace(tzinfo=timezone.utc)
 
@@ -312,17 +338,20 @@ class EventChain:
         ``(ok, seen, last_dt)``; on failure ``ok`` is False and the
         returned state must not be cached.
         """
-        archive_gap = allow_archive_gap and any(
-            e.event_type is EventType.ARCHIVE
-            and isinstance(e.payload, dict)
-            and isinstance(e.payload.get("archived_count"), int)
-            and e.payload["archived_count"] > 0
-            for e in events
+        archive_gap = (
+            allow_archive_gap
+            and start <= 1
+            and any(
+                storage_marker(e.event_type, e.payload)
+                and isinstance(e.payload.get("archived_count"), int)
+                and e.payload["archived_count"] > 0
+                for e in events
+            )
         )
         for i in range(start, len(events)):
             event = events[i]
             if i == 0:
-                if event.previous_event_id is not None:
+                if event.previous_event_id is not None or event._prev_hash:
                     return False, seen, last_dt
             else:
                 prev_event = events[i - 1]
@@ -387,8 +416,7 @@ class EventChain:
         archive_events = [
             e
             for e in events
-            if e.event_type is EventType.ARCHIVE
-            and isinstance(e.payload, dict)
+            if storage_marker(e.event_type, e.payload)
             and isinstance(e.payload.get("archived_count"), int)
             and e.payload["archived_count"] > 0
         ]
@@ -410,9 +438,20 @@ class EventChain:
             return False
         if len(archived) != latest.payload["archived_count"]:
             return False
-        reconstructed = [events[0]] + archived + events[1:]
+        if len(events) < 2:
+            return False
+        if events[1].previous_event_id == events[0].event_id:
+            if events[1 : 1 + len(archived)] != archived:
+                return False
+            reconstructed = events
+        else:
+            reconstructed = [events[0]] + archived + events[1:]
         ok, _, _ = self._verify_events(reconstructed, 0, set(), None, False)
         return ok
+
+    def verify_expanded(self) -> bool:
+        """Require an unbroken chain, including the first link after genesis."""
+        return self._verify_events(self.events, 0, set(), None, False)[0]
 
     def verify_integrity(self, full: bool = False, registry=None) -> bool:
         """Validate the chain against the 12 base axioms plus EAL
@@ -434,41 +473,50 @@ class EventChain:
         falls back to a full verification; chains below
         ``_INCREMENTAL_VERIFY_MIN_LEN`` events always verify in full.
         """
-        events = list(self._events)
+        with self._events_lock:
+            events = self.events
         if full:
             return self._verify_integrity_full(events)
+        with self._cache_lock:
+            return self._verify_cached(events)
+
+    def _verify_cached(self, events: list[Event]) -> bool:
+        """Compare the complete prefix in place and allocate only new cache entries.
+
+        Prefix comparison is still linear. Keeping the previous immutable event
+        objects avoids id reuse and allocating a second set of fingerprint tuples.
+        """
         if not events:
+            self._invalidate_verify_cache()
             return True
-        fingerprint = [(e.event_id, e.hash, id(e)) for e in events]
-        if (
-            len(events) >= _INCREMENTAL_VERIFY_MIN_LEN
-            and self._verified_len >= _INCREMENTAL_VERIFY_MIN_LEN
-            and self._verified_len <= len(events)
-            and self._verified_fingerprint == fingerprint[: self._verified_len]
-        ):
-            ok, seen, last_dt = self._verify_events(
-                events,
-                self._verified_len,
-                set(self._verified_seen_ids),
-                self._verified_last_dt,
-                True,
-            )
-            if ok:
-                self._verified_fingerprint = fingerprint
-                self._verified_seen_ids = seen
+        old = self._verified_len
+        prefix = self._verified_fingerprint
+        if old >= _INCREMENTAL_VERIFY_MIN_LEN and old <= len(events) and len(prefix) == old:
+            for e, (uid, stored, prior) in zip(events, prefix, strict=False):
+                if e is not prior or e.event_id is not uid or e.hash is not stored:
+                    break
+            else:
+                try:
+                    ok, _, last_dt = self._verify_events(
+                        events, old, self._verified_seen_ids, self._verified_last_dt, True
+                    )
+                except Exception:
+                    self._invalidate_verify_cache()
+                    raise
+                if not ok:
+                    self._invalidate_verify_cache()
+                    return False
+                prefix.extend((e.event_id, e.hash, e) for e in events[old:])
                 self._verified_last_dt = last_dt
                 self._verified_len = len(events)
                 return True
-            self._invalidate_verify_cache()
-            return False
+        self._invalidate_verify_cache()
         ok, seen, last_dt = self._verify_events(events, 0, set(), None, True)
         if ok and len(events) >= _INCREMENTAL_VERIFY_MIN_LEN:
-            self._verified_fingerprint = fingerprint
+            self._verified_fingerprint = [(e.event_id, e.hash, e) for e in events]
             self._verified_seen_ids = seen
             self._verified_last_dt = last_dt
             self._verified_len = len(events)
-        elif not ok:
-            self._invalidate_verify_cache()
         return ok
 
     # -- Well-formedness report (Theorem 7, axioms 1–15) -------------------
@@ -666,6 +714,9 @@ class EventChain:
         from ..storage.cold_storage import ColdStorage
 
         storage = ColdStorage(base_dir) if base_dir is not None else ColdStorage()
+        marker = storage.marker(self.events)
+        if marker:
+            return storage.expand(self.events)[1 : 1 + marker.payload["archived_count"]]
         return storage.unarchive(self.concept_id)
 
     def history(self) -> list[dict[str, Any]]:

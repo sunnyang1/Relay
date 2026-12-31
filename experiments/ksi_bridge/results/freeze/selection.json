@@ -1,0 +1,200 @@
+{
+  "all": "pool_if_sparse(2,4)",
+  "diagnostic_reviews": {
+    "pool_if_sparse(0,1)": {
+      "london": {
+        "gain": 0.002259074936,
+        "losses": 2,
+        "passed": true,
+        "ties": 6,
+        "wins": 3
+      },
+      "seoul": {
+        "gain": 0.000445204495,
+        "losses": 1,
+        "passed": true,
+        "ties": 8,
+        "wins": 3
+      }
+    },
+    "pool_if_sparse(0,2)": {
+      "london": {
+        "gain": 0.001609618099,
+        "losses": 3,
+        "passed": false,
+        "ties": 6,
+        "wins": 2
+      },
+      "seoul": {
+        "gain": 0.001479275676,
+        "losses": 1,
+        "passed": true,
+        "ties": 8,
+        "wins": 3
+      }
+    },
+    "pool_if_sparse(0,4)": {
+      "london": {
+        "gain": 0.003211694727,
+        "losses": 2,
+        "passed": true,
+        "ties": 6,
+        "wins": 3
+      },
+      "seoul": {
+        "gain": 0.002172575999,
+        "losses": 1,
+        "passed": true,
+        "ties": 8,
+        "wins": 3
+      }
+    },
+    "pool_if_sparse(2,1)": {
+      "london": {
+        "gain": -0.001101848482,
+        "losses": 6,
+        "passed": false,
+        "ties": 0,
+        "wins": 5
+      },
+      "seoul": {
+        "gain": 0.01282973783,
+        "losses": 4,
+        "passed": true,
+        "ties": 0,
+        "wins": 8
+      }
+    },
+    "pool_if_sparse(2,2)": {
+      "london": {
+        "gain": 0.000367160589,
+        "losses": 7,
+        "passed": false,
+        "ties": 0,
+        "wins": 4
+      },
+      "seoul": {
+        "gain": 0.013182243869,
+        "losses": 4,
+        "passed": true,
+        "ties": 0,
+        "wins": 8
+      }
+    },
+    "pool_if_sparse(2,4)": {
+      "london": {
+        "gain": 0.00102416262,
+        "losses": 4,
+        "passed": true,
+        "ties": 0,
+        "wins": 7
+      },
+      "seoul": {
+        "gain": 0.011328580129,
+        "losses": 4,
+        "passed": true,
+        "ties": 0,
+        "wins": 8
+      }
+    },
+    "pool_if_sparse(4,1)": {
+      "london": {
+        "gain": -0.011029566099,
+        "losses": 8,
+        "passed": false,
+        "ties": 0,
+        "wins": 3
+      },
+      "seoul": {
+        "gain": 0.006011931249,
+        "losses": 4,
+        "passed": true,
+        "ties": 0,
+        "wins": 8
+      }
+    },
+    "pool_if_sparse(4,2)": {
+      "london": {
+        "gain": -0.003182097879,
+        "losses": 9,
+        "passed": false,
+        "ties": 0,
+        "wins": 2
+      },
+      "seoul": {
+        "gain": 0.005797350342,
+        "losses": 5,
+        "passed": true,
+        "ties": 0,
+        "wins": 7
+      }
+    },
+    "pool_if_sparse(4,4)": {
+      "london": {
+        "gain": -0.008675978129,
+        "losses": 8,
+        "passed": false,
+        "ties": 0,
+        "wins": 3
+      },
+      "seoul": {
+        "gain": -0.003025417991,
+        "losses": 5,
+        "passed": false,
+        "ties": 0,
+        "wins": 7
+      }
+    }
+  },
+  "direct": "pool_if_sparse(0,1)",
+  "fixed": "pool_if_sparse(0,4)",
+  "handoff": {
+    "days": 3,
+    "head": "3e5752f1e1cfc00d8c632c270226e5b4e69528e9ef432204717d3fe8d3de66ee",
+    "primary": "2h-weekend",
+    "scope": "calendar-02/three-day",
+    "selected": "pool_if_sparse(0,1)"
+  },
+  "handoff_ref": "9259f1fbfe7e85b05fa5b84fb8bf75613f5601fb8ebf2eacb6f2b9149bbe91db",
+  "proposals": {
+    "empty": {
+      "citation_matched": true,
+      "rule": "pool_if_sparse(0,1)",
+      "seed": "384550e3b02b1cfc1333fb916db1e9d5692f59459373b788d3483b2fc64fc76f"
+    },
+    "peak": {
+      "citation_matched": true,
+      "rule": "pool_if_sparse(0,1)",
+      "seed": "ae59a96deef906556b13903ec29e1babf546ecec9842a35eb8841cf3fccfb2f5"
+    },
+    "sparse": {
+      "citation_matched": true,
+      "rule": "pool_if_sparse(0,1)",
+      "seed": "36e963e84b48afae4f1787eebc70fcd55578171c78f85c6a109b1b26e6f3a0d0"
+    }
+  },
+  "random_counts": {
+    "2h-weekend": 20,
+    "pool_if_sparse(0,1)": 15,
+    "pool_if_sparse(0,4)": 21,
+    "pool_if_sparse(2,4)": 28
+  },
+  "tested": {
+    "pool_if_sparse(0,1)": {
+      "london": {
+        "gain": 0.002259074936,
+        "losses": 2,
+        "passed": true,
+        "ties": 6,
+        "wins": 3
+      },
+      "seoul": {
+        "gain": 0.000445204495,
+        "losses": 1,
+        "passed": true,
+        "ties": 8,
+        "wins": 3
+      }
+    }
+  }
+}

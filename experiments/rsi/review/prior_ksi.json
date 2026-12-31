@@ -1,0 +1,145 @@
+{
+  "files": {
+    "experiments/ksi_bridge/results/report.json": "d2b3b2060a17503c4d4c87014907835a73beec223ac2c4eb3b90678fc63c8158",
+    "experiments/ksi_bridge/results/traffic/report.json": "d9772060e7a0eb01797f7153a420c85bdf3cf5fb70483a001007c403ed547868"
+  },
+  "kind": "preexisting_ksi_bridge_reports",
+  "london": {
+    "combo_over": {
+      "ksi": {
+        "gain": -0.001786776006,
+        "losses": 4,
+        "ties": 6,
+        "wins": 1
+      },
+      "own": {
+        "gain": -0.001500013217,
+        "losses": 4,
+        "ties": 5,
+        "wins": 2
+      },
+      "rank": {
+        "gain": -0.019255535455,
+        "losses": 10,
+        "ties": 0,
+        "wins": 1
+      },
+      "rank_review": {
+        "gain": -0.019255535455,
+        "losses": 10,
+        "ties": 0,
+        "wins": 1
+      },
+      "rolling": {
+        "gain": -0.016073437576,
+        "losses": 11,
+        "ties": 0,
+        "wins": 0
+      }
+    },
+    "mean_brier": {
+      "ksi": 0.095653390657,
+      "ksi_review": 0.097440166663,
+      "own": 0.095940153446,
+      "rank": 0.078184631208,
+      "rank_review": 0.078184631208,
+      "rolling": 0.081366729088
+    },
+    "meets_criterion": false,
+    "passed": false,
+    "primary": "3d-self",
+    "use": {
+      "ksi": {
+        "approved": 6,
+        "started_or_resumed": 1,
+        "stopped": 1
+      },
+      "rank": {
+        "approved": 11,
+        "started_or_resumed": 0,
+        "stopped": 0
+      }
+    }
+  },
+  "new_model_calls": 0,
+  "revision": "07c0a6e95ba91a166509717b043e1268540e5180",
+  "traffic": {
+    "eligible_hours": 22238,
+    "exposure": {
+      "gain_in_triggered_months": 0.028589424567,
+      "hours": 2297,
+      "losses": 0,
+      "months": 16,
+      "ties": 0,
+      "wins": 16
+    },
+    "methods": {
+      "all": {
+        "combo_gain": 0.000776100579,
+        "combo_losses": 22,
+        "combo_wins": 18,
+        "mean_brier": 0.089626385411,
+        "method": "pool_if_sparse(2,4)",
+        "ties": 0
+      },
+      "combo": {
+        "combo_gain": 0.0,
+        "combo_losses": 0,
+        "combo_wins": 0,
+        "mean_brier": 0.088850284832,
+        "method": "pool_if_sparse(0,1)",
+        "ties": 40
+      },
+      "direct": {
+        "combo_gain": 0.0,
+        "combo_losses": 0,
+        "combo_wins": 0,
+        "mean_brier": 0.088850284832,
+        "method": "pool_if_sparse(0,1)",
+        "ties": 40
+      },
+      "fixed": {
+        "combo_gain": -0.001712084871,
+        "combo_losses": 15,
+        "combo_wins": 1,
+        "mean_brier": 0.087138199961,
+        "method": "pool_if_sparse(0,4)",
+        "ties": 24
+      },
+      "original": {
+        "combo_gain": 0.011435769827,
+        "combo_losses": 0,
+        "combo_wins": 16,
+        "mean_brier": 0.100286054659,
+        "method": "2h-weekend",
+        "ties": 24
+      },
+      "pooled": {
+        "combo_gain": 0.002483722954,
+        "combo_losses": 14,
+        "combo_wins": 26,
+        "mean_brier": 0.091334007786,
+        "method": "2h-any",
+        "ties": 0
+      },
+      "random": {
+        "combo_gain": 0.002553481315,
+        "combo_losses": 7,
+        "combo_wins": 33,
+        "mean_brier": 0.091403766147,
+        "method": "all 84 triples, equally weighted",
+        "ties": 0
+      },
+      "self": {
+        "combo_gain": 0.011274399965,
+        "combo_losses": 3,
+        "combo_wins": 37,
+        "mean_brier": 0.100124684797,
+        "method": "self",
+        "ties": 0
+      }
+    },
+    "months": 40,
+    "passed": false
+  }
+}

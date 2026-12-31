@@ -1,0 +1,23 @@
+{
+  "coder": {
+    "elapsed_s": 251.94,
+    "hits": 400,
+    "n": 450,
+    "raw_sha256": "f4dbd6d4eb9470d1580d4b19e73a8e3b0abd4bb56ae4c9fc78b821aa42edd949",
+    "top64_missing": 0
+  },
+  "q3": {
+    "elapsed_s": 71.271,
+    "hits": 107,
+    "n": 450,
+    "raw_sha256": "7d51ce8476a3b289ec928f2c73103d885d8dcc9f50fa9e2bfb2ebd5ddb361a2b",
+    "top64_missing": 0
+  },
+  "smol": {
+    "elapsed_s": 165.394,
+    "hits": 117,
+    "n": 450,
+    "raw_sha256": "a647e3310e1a09ba6bc0707b924939d25db8ffce205d0357ce77ae6f09e8c20a",
+    "top64_missing": 0
+  }
+}

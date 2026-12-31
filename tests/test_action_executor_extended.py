@@ -63,11 +63,11 @@ def _make_doc(**fm_overrides) -> ADLDocument:
     )
 
 
-class TestEWMASideEffectAfterValidate:
-    """Test EWMA accuracy update side-effect after VALIDATE transition."""
+class TestValidationAndCalibration:
+    """A validation is a claim. Calibration requires an observation."""
 
     def test_ewma_side_effect_after_validate(self, executor: ActionExecutor, tmp_path):
-        """After VALIDATE transition, EWMA accuracy update should fire.
+        """Successful validation must preserve the accuracy prior.
 
         The validate action has preconditions: confidence >= 0.5, status == provisional,
         validator_count >= 1. We set validators to include the actor so all pass.
@@ -90,9 +90,9 @@ class TestEWMASideEffectAfterValidate:
         # Verify the action was executed
         assert action.exec_status == ActionExecStatus.EXECUTED
 
-        # Verify EWMA was updated for the validator
         accuracy = executor._calibrator.get_accuracy("validator_ewma")
-        assert accuracy > 0.5  # Should have been updated from default of 0.5
+        assert accuracy == 0.5
+        assert doc.event_chain.confidence == 0.8
 
     def test_ewma_side_effect_with_custom_alpha(self, executor: ActionExecutor, tmp_path):
         """EWMA update with custom alpha parameter."""
@@ -113,9 +113,9 @@ class TestEWMASideEffectAfterValidate:
 
         assert action.exec_status == ActionExecStatus.EXECUTED
         accuracy = executor._calibrator.get_accuracy("validator_alpha")
-        # With alpha=0.5 and initial=0.5, observed=0.9:
-        # EWMA = 0.5 * 0.9 + (1-0.5) * 0.5 = 0.45 + 0.25 = 0.7
-        assert accuracy == pytest.approx(0.7, abs=0.01)
+        assert accuracy == 0.5
+        executor._calibrator.update_from_feedback("validator_alpha", 0.9, 1, alpha=0.5)
+        assert executor._calibrator.get_accuracy("validator_alpha") == pytest.approx(0.7)
 
     def test_ewma_side_effect_with_context(self, executor: ActionExecutor, tmp_path):
         """EWMA update with context parameter."""
@@ -136,7 +136,7 @@ class TestEWMASideEffectAfterValidate:
 
         assert action.exec_status == ActionExecStatus.EXECUTED
         accuracy = executor._calibrator.get_accuracy("validator_ctx", context="aml")
-        assert accuracy > 0.0
+        assert accuracy == 0.5
 
     def test_ewma_side_effect_not_triggered_for_non_validate(
         self, executor: ActionExecutor, tmp_path

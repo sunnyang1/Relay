@@ -2,7 +2,7 @@
 Calibration and aggregated confidence for ADL Lite.
 
 Implements two confidence aggregation strategies:
-  1. γ(C)     — O(1) last-VALIDATE confidence (default, matches paper §4.4)
+  1. γ(C)     — historical maximum over VALIDATE and SNAPSHOT
   2. γ_agg(C) — bonus-formula aggregate with per-actor maxima
                 (matches paper Appendix E; rewards distinct validators)
   3. γ_cal(C) — per-actor accuracy-weighted calibrated confidence
@@ -14,17 +14,23 @@ and .calibrated_confidence() respectively.
 
 from __future__ import annotations
 
+import os
+import threading
+from contextlib import nullcontext
 from pathlib import Path
+from uuid import uuid4
 
 import yaml
 from pydantic import BaseModel, Field, field_validator
 
 from ..models import Event
+from ..storage.atomic import staged_path, writer_lock
 
 DEFAULT_ACCURACY = 0.5
 BONUS_INCREMENT = 0.05
 BASE_FLOOR = 0.5
 CALIBRATION_PATH = Path(".adl") / "calibration.yaml"
+_PROFILE_LOCK = threading.RLock()
 
 
 class CalibrationProfile(BaseModel):
@@ -32,6 +38,8 @@ class CalibrationProfile(BaseModel):
 
     actor: str
     accuracy_score: float = Field(default=DEFAULT_ACCURACY)
+    baseline: float | None = None
+    observations: dict[str, tuple[float, float]] = Field(default_factory=dict)
 
     @field_validator("accuracy_score")
     @classmethod
@@ -50,14 +58,27 @@ class MARGINCalibrator:
 
     def __init__(self, path: Path | str | None = None) -> None:
         self.path = Path(path or CALIBRATION_PATH)
+        self._memory_only = self.path == Path(os.devnull)
         self._profiles: dict[str, CalibrationProfile] = {}
         self._context_profiles: dict[str, dict[str, CalibrationProfile]] = {}
+        self._revision: tuple[int, int, int] | None = None
+
+    def _file_revision(self) -> tuple[int, int, int] | None:
+        if self._memory_only:
+            return None
+        try:
+            info = self.path.stat()
+        except FileNotFoundError:
+            return None
+        return info.st_mtime_ns, info.st_size, info.st_ino
 
     def load_profiles(self) -> None:
         """Load profiles from YAML."""
-        if not self.path.exists():
+        revision = self._file_revision()
+        if revision is None:
             self._profiles = {}
             self._context_profiles = {}
+            self._revision = None
             return
         with self.path.open("r", encoding="utf-8") as f:
             data = yaml.safe_load(f) or {}
@@ -72,19 +93,25 @@ class MARGINCalibrator:
             for ctx, actors in raw_ctx.items()
             if isinstance(actors, dict)
         }
+        self._revision = revision
 
     def save_profiles(self) -> None:
         """Save profiles to YAML."""
+        if self._memory_only:
+            return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
-            "profiles": [p.model_dump() for p in self._profiles.values()],
+            "profiles": [p.model_dump(mode="json") for p in self._profiles.values()],
             "context_profiles": {
-                ctx: {actor: prof.model_dump() for actor, prof in actors.items()}
+                ctx: {actor: prof.model_dump(mode="json") for actor, prof in actors.items()}
                 for ctx, actors in self._context_profiles.items()
             },
         }
-        with self.path.open("w", encoding="utf-8") as f:
-            yaml.dump(payload, f, sort_keys=False, allow_unicode=True)
+        with staged_path(self.path) as pending:
+            pending.write_text(
+                yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8"
+            )
+        self._revision = self._file_revision()
 
     def get_accuracy(self, actor: str, context: str = "general") -> float:
         """Return accuracy score for actor; default 0.5 if unknown.
@@ -92,7 +119,7 @@ class MARGINCalibrator:
         If context != 'general' and a context-specific profile exists,
         return that; otherwise fall back to the global profile.
         """
-        if actor not in self._profiles and actor not in self._context_profiles.get(context, {}):
+        if self._revision != self._file_revision():
             self.load_profiles()
         if context != "general":
             ctx_profiles = self._context_profiles.get(context, {})
@@ -104,17 +131,7 @@ class MARGINCalibrator:
         self, actor: str, observed_accuracy: float, context: str = "general"
     ) -> None:
         """Update or create a profile for actor."""
-        if context == "general":
-            self._profiles[actor] = CalibrationProfile(
-                actor=actor, accuracy_score=observed_accuracy
-            )
-        else:
-            if context not in self._context_profiles:
-                self._context_profiles[context] = {}
-            self._context_profiles[context][actor] = CalibrationProfile(
-                actor=actor, accuracy_score=observed_accuracy
-            )
-        self.save_profiles()
+        self.update_accuracy_ewma(actor, observed_accuracy, context, alpha=1)
 
     def update_accuracy_ewma(
         self,
@@ -122,7 +139,9 @@ class MARGINCalibrator:
         observed_accuracy: float,
         context: str = "general",
         alpha: float = 0.3,
-    ) -> None:
+        *,
+        observation_id: str | None = None,
+    ) -> bool:
         """
         Update actor accuracy with EWMA smoothing.
 
@@ -131,9 +150,38 @@ class MARGINCalibrator:
         This avoids a single ground-truth observation overwriting a long
         calibration history, and allows gradual adaptation to concept drift.
         """
-        current = self.get_accuracy(actor, context=context)
-        new_accuracy = alpha * observed_accuracy + (1 - alpha) * current
-        self.update_accuracy(actor, new_accuracy, context=context)
+        if not 0 <= alpha <= 1:
+            raise ValueError("alpha must be in [0, 1]")
+        observed = min(1.0, max(0.0, float(observed_accuracy)))
+        with _PROFILE_LOCK, nullcontext() if self._memory_only else writer_lock(self.path):
+            current = self.get_accuracy(actor, context=context)
+            profiles = (
+                self._profiles
+                if context == "general"
+                else self._context_profiles.setdefault(context, {})
+            )
+            prior = profiles.get(actor, CalibrationProfile(actor=actor, accuracy_score=current))
+            profile = prior.model_copy(deep=True)
+            if observation_id is not None or profile.observations:
+                key = observation_id or f"manual:{uuid4().hex}"
+                if profile.observations.get(key) == (observed, alpha):
+                    return False
+                if profile.baseline is None:
+                    profile.baseline = current
+                profile.observations[key] = (observed, alpha)
+                current = profile.baseline
+                for value, weight in profile.observations.values():
+                    current = weight * value + (1 - weight) * current
+            else:
+                current = alpha * observed + (1 - alpha) * current
+            profile.accuracy_score = current
+            profiles[actor] = profile
+            try:
+                self.save_profiles()
+            except Exception:
+                self.load_profiles()
+                raise
+            return True
 
     def apply_calibration_event(self, event: Event) -> None:
         """
@@ -147,11 +195,25 @@ class MARGINCalibrator:
         if event.event_type.value != "calibrate":
             raise ValueError(f"Expected CALIBRATE event, got {event.event_type.value}")
         payload = event.payload or {}
-        observed = float(payload.get("observed_accuracy", 0.5))
+        if "observed_accuracy" not in payload:
+            raise ValueError("CALIBRATE requires observed_accuracy")
+        observed = float(payload["observed_accuracy"])
+        if not 0 <= observed <= 1:
+            raise ValueError("CALIBRATE observed_accuracy must be in [0, 1]")
         context = str(payload.get("context", "general"))
         alpha = float(payload.get("alpha", 0.3))
         actor = event.actor or "system"
-        self.update_accuracy_ewma(actor, observed, context=context, alpha=alpha)
+        self.update_accuracy_ewma(
+            actor,
+            observed,
+            context=context,
+            alpha=alpha,
+            observation_id=(
+                f"action:{event.concept_id}:{payload['action_block_id']}"
+                if payload.get("action_block_id")
+                else f"calibrate:{event.concept_id}:{event.event_id}"
+            ),
+        )
 
     def update_from_feedback(
         self,
@@ -160,7 +222,9 @@ class MARGINCalibrator:
         ground_truth: float,
         context: str = "general",
         alpha: float = 0.3,
-    ) -> None:
+        *,
+        observation_id: str | None = None,
+    ) -> bool:
         """
         Update accuracy from a single prediction vs. ground-truth observation.
 
@@ -169,7 +233,9 @@ class MARGINCalibrator:
         over-/under-confidence.
         """
         observed = max(0.0, 1.0 - abs(float(predicted_confidence) - float(ground_truth)))
-        self.update_accuracy_ewma(actor, observed, context=context, alpha=alpha)
+        return self.update_accuracy_ewma(
+            actor, observed, context=context, alpha=alpha, observation_id=observation_id
+        )
 
 
 # ---------------------------------------------------------------------------

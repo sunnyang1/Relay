@@ -254,6 +254,7 @@ class ADLParser:
             timestamp=kv.get("timestamp"),
             params=params,
             exec_status=ActionExecStatus.PENDING,
+            action_block_id=cls._unquote(kv.get("action_block_id", "")),
         )
 
     @classmethod

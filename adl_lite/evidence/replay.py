@@ -22,6 +22,7 @@ Security model (explicit, matching the project's no-``eval`` rule):
 from __future__ import annotations
 
 import hashlib
+import os
 import shlex
 import subprocess
 import time
@@ -80,8 +81,9 @@ class ReplayHarness:
         template = invocation.command
         if not template.strip():
             raise ValueError("execution spec has an empty invocation.command")
-        command = template.replace("{input_file}", str(input_file))
-        argv = shlex.split(command)
+        if os.name == "nt":
+            template = template.replace("\\", "\\\\")
+        argv = [part.replace("{input_file}", str(input_file)) for part in shlex.split(template)]
 
         start = time.monotonic()
         proc = subprocess.run(  # noqa: S603 — shell=False, argv from shlex
@@ -230,7 +232,9 @@ def append_attestation(
     finalized by ``EventChain.append``. Axiom 14 requires the proof, so
     attesting without a key produces a chain that fails verification.
     """
-    chain.append(event)
+    with chain._events_lock:
+        chain.append(event)
+        event = chain[-1]
     if private_key is not None:
         from ..ld_proof import create_event_proof
 

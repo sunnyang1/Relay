@@ -1,0 +1,168 @@
+{
+  "baseline": {
+    "E27": {
+      "incremental_verify_ms": 737.683,
+      "initial_verify_ms": 9172.58,
+      "integrity_ok": true,
+      "n_events": 1000000,
+      "projected": false
+    },
+    "E28": {
+      "appended_events": 100000,
+      "integrity_rate": 1.0,
+      "throughput_eps": 8339.0,
+      "worker_errors": 0
+    },
+    "commit": "99437b223eb0ff107f050de46112206fdffccd31",
+    "experiments": {
+      "failed": 5,
+      "partial": 2,
+      "passed": 26
+    },
+    "non_pass": {
+      "E10": "failed",
+      "E12": "failed",
+      "E19": "failed",
+      "E27": "partial",
+      "E28": "partial",
+      "E6": "failed",
+      "E7": "failed"
+    },
+    "tests": {
+      "passed": 2237,
+      "skipped": 11
+    }
+  },
+  "commands": [
+    "python -m pytest tests/ -v",
+    "python -m experiments.runner all"
+  ],
+  "discarded_iteration": {
+    "commit": "a1ba1971ca3e3615b73b6e08d8f4d719ab8fe8ae",
+    "isolated_E28_eps": [
+      11511.0,
+      11555.0,
+      11490.0
+    ],
+    "reason": "Bypassed the finalization hook. Three concurrency checks failed. Hook restored in the verified code."
+  },
+  "limits": {
+    "E27_target_ms": 200,
+    "E28_target_eps": 10000,
+    "missing_data": "HI-Small_Trans.csv",
+    "missing_data_experiments": [
+      "E6",
+      "E7",
+      "E10",
+      "E12"
+    ]
+  },
+  "local_only": true,
+  "prior_iteration": {
+    "E27": {
+      "incremental_verify_ms": 185.385,
+      "initial_verify_ms": 10115.88,
+      "integrity_ok": true,
+      "n_events": 1000000,
+      "projected": false
+    },
+    "E28": {
+      "appended_events": 100000,
+      "integrity_rate": 1.0,
+      "throughput_eps": 9445.0,
+      "worker_errors": 0
+    },
+    "commit": "403e5419dae3a9ab7ec64022db6ffcd529829c5f",
+    "experiments": {
+      "failed": 4,
+      "partial": 1,
+      "passed": 28
+    },
+    "non_pass": {
+      "E10": "failed",
+      "E12": "failed",
+      "E28": "partial",
+      "E6": "failed",
+      "E7": "failed"
+    },
+    "tests": {
+      "passed": 2281,
+      "skipped": 11
+    }
+  },
+  "separate_runs_same_verified_tree": {
+    "E27": [
+      {
+        "incremental_verify_ms": 255.006,
+        "integrity_ok": true
+      }
+    ],
+    "E28": [
+      {
+        "appended_events": 100000,
+        "integrity_rate": 1.0,
+        "throughput_eps": 7896.0,
+        "worker_errors": 0
+      },
+      {
+        "appended_events": 100000,
+        "integrity_rate": 1.0,
+        "throughput_eps": 8139.0,
+        "worker_errors": 0
+      },
+      {
+        "appended_events": 100000,
+        "integrity_rate": 1.0,
+        "throughput_eps": 8124.0,
+        "worker_errors": 0
+      }
+    ]
+  },
+  "system": "Ubuntu in WSL, Python 3.14.4, isolated git archives",
+  "verified": {
+    "E27": {
+      "incremental_verify_ms": 203.935,
+      "initial_verify_ms": 11541.9,
+      "integrity_ok": true,
+      "n_events": 1000000,
+      "projected": false
+    },
+    "E28": {
+      "appended_events": 100000,
+      "integrity_rate": 1.0,
+      "throughput_eps": 8295.0,
+      "worker_errors": 0
+    },
+    "commit": "7561a552c4c1d363595079239ba45f88a8fd6ac9",
+    "experiments": {
+      "failed": 4,
+      "partial": 2,
+      "passed": 27
+    },
+    "non_pass": {
+      "E10": "failed",
+      "E12": "failed",
+      "E27": "partial",
+      "E28": "partial",
+      "E6": "failed",
+      "E7": "failed"
+    },
+    "tests": {
+      "passed": 2283,
+      "skipped": 11
+    }
+  },
+  "windows": {
+    "lint_path_contracts": "pass",
+    "mypy_ignore_missing_imports_files": 133,
+    "python": "3.12.16",
+    "ruff": "pass",
+    "selected_tests_passed": 673,
+    "wheel_cli_outside_source": {
+      "advice": "pause",
+      "identical_knowledge": true,
+      "identical_ledger": true,
+      "records": 18
+    }
+  }
+}

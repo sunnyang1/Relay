@@ -445,7 +445,8 @@ class ADLDocument(BaseModel):
         * one lifecycle event for a non-provisional status (``VALIDATE``
           for ``validated``, ``DEPRECATE`` / ``FORK`` / ``ARCHIVE``
           likewise), acted by the last listed validator;
-        * one event per L4 action block, typed by the block's action,
+        * L3 evidence and relations as attributed, synthetic assertions;
+        * one event per executed L4 action block, typed by the block's action,
           carrying its actor, reasoning and ``{"action", "params"}``
           payload.  Blocks whose action has no ``EventType`` (or whose
           type needs EAL proof/payload fields a block cannot supply)
@@ -474,7 +475,10 @@ class ADLDocument(BaseModel):
                 )
             )
             status_event_type = _STATUS_EVENT_TYPES.get(fm.status)
-            if status_event_type is not None:
+            if status_event_type is not None and not any(
+                b.exec_status == ActionExecStatus.EXECUTED and b.action == status_event_type.value
+                for b in self.action_blocks
+            ):
                 chain.append(
                     Event(
                         concept_id=self.adl_id,
@@ -484,25 +488,49 @@ class ADLDocument(BaseModel):
                         payload={"synthetic": True, "confidence": fm.confidence},
                     )
                 )
-            for block in self.action_blocks:
-                try:
-                    event_type = EventType(block.action)
-                except ValueError:
-                    continue
-                if event_type in _EAL_EVENT_TYPES:
-                    continue
-                chain.append(
-                    Event(
-                        concept_id=self.adl_id,
-                        event_type=event_type,
-                        actor=block.actor or "system",
-                        reasoning=block.reasoning,
-                        timestamp=block.timestamp or datetime.now(timezone.utc).isoformat(),
-                        payload={"action": block.action, "params": dict(block.params)},
+            for assertion in self.adl_blocks:
+                if isinstance(assertion, (ADLEvidenceBlock, ADLRelationBlock)):
+                    chain.append(
+                        Event(
+                            concept_id=self.adl_id,
+                            event_type=EventType.EVIDENCE
+                            if isinstance(assertion, ADLEvidenceBlock)
+                            else EventType.RELATE,
+                            actor="parser",
+                            payload={"synthetic": True, **assertion.model_dump(mode="json")},
+                        )
                     )
-                )
+            for block in self.action_blocks:
+                if block.exec_status != ActionExecStatus.EXECUTED:
+                    continue
+                event = self._action_event(block)
+                if event is not None:
+                    chain.append(event)
             self._event_chain = chain
         return self._event_chain
+
+    def _action_event(self, block: ADLActionBlock) -> Event | None:
+        try:
+            kind = EventType(block.action)
+        except ValueError:
+            return None
+        if kind in _EAL_EVENT_TYPES:
+            return None
+        payload: dict[str, Any] = {"action": block.action, "params": dict(block.params)}
+        if block.action_block_id:
+            payload["action_block_id"] = block.action_block_id
+        if kind == EventType.CALIBRATE:
+            for name in ("observed_accuracy", "context", "alpha"):
+                if name in block.params:
+                    payload[name] = block.params[name]
+        return Event(
+            concept_id=self.adl_id,
+            event_type=kind,
+            actor=block.actor or "system",
+            reasoning=block.reasoning,
+            timestamp=block.timestamp or datetime.now(timezone.utc).isoformat(),
+            payload=payload,
+        )
 
     def refresh_snapshot(self, chain: EventChain) -> None:
         """Sync the front matter (derived snapshot) FROM the chain."""

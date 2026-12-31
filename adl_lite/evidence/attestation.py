@@ -30,6 +30,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from ..events.event_hot import instant
 from ..logging_config import get_logger
 from ..models import Event, EventChain, EventType
 from ..ontology import OntologyManager
@@ -149,8 +150,7 @@ class AttestationIndex:
         """
         scopes: set[str] = set()
         for e in self._verdict_events(execution_id, verdict):
-            subject = self._validator._lookup(execution_id)
-            if subject is not None and e.actor == subject.actor:
+            if self._validator.validate(e):
                 continue
             scopes.add(self._validator.scope_of(e))
         return len(scopes)
@@ -249,6 +249,7 @@ def feed_calibrator(
     *,
     context: str = "attestation",
     alpha: float = 0.3,
+    validator: AttestationValidator | None = None,
 ) -> int:
     """Feed overturned/supported ATTEST verdicts into a MARGINCalibrator.
 
@@ -259,18 +260,20 @@ def feed_calibrator(
     (predicted=claim, ground_truth=a2's claim). Supported verdicts receive a
     reinforcing update. ``inconclusive`` verdicts never generate feedback.
 
-    Returns the number of feedback updates applied.
+    Without a validator this measures peer agreement only. Supply a receipt
+    lookup to exclude unresolved and self-reviews. Neither is a task outcome.
+    Returns the number of distinct feedback changes applied.
     """
-    by_subject: dict[str, list[Event]] = {}
+    by_subject: dict[tuple[str, str], list[Event]] = {}
     for e in events:
-        if e.event_type is EventType.ATTEST:
+        if e.event_type is EventType.ATTEST and not (validator and validator.validate(e)):
             subject = e.payload.get("subject_execution")
             if subject:
-                by_subject.setdefault(subject, []).append(e)
+                by_subject.setdefault((e.concept_id, subject), []).append(e)
 
     updates = 0
     for subject_events in by_subject.values():
-        ordered = sorted(subject_events, key=lambda e: e.timestamp)
+        ordered = sorted(subject_events, key=lambda e: instant(e.timestamp))
         for i, a1 in enumerate(ordered):
             verdict1 = a1.payload.get("verdict")
             claim1 = _VERDICT_CLAIM.get(str(verdict1)) if verdict1 is not None else None
@@ -291,12 +294,13 @@ def feed_calibrator(
             if a2 is None:
                 continue
             claim2 = _VERDICT_CLAIM[str(a2.payload["verdict"])]
-            calibrator.update_from_feedback(
+            changed = calibrator.update_from_feedback(
                 a1.actor,
                 predicted_confidence=claim1,
                 ground_truth=claim2,
                 context=context,
                 alpha=alpha,
+                observation_id=f"attest:{a1.concept_id}:{a1.event_id}",
             )
-            updates += 1
+            updates += int(changed)
     return updates
