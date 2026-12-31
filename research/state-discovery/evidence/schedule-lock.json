@@ -1,0 +1,8 @@
+{
+  "evidence/watch-lock.json": "9d5c05bbb4820dbb13bf7de0a5d2975b3f6073c103ccabb45346e4ccd6b6fa05",
+  "SCHEDULE-PLAN.zh-CN.md": "4e012900c7803fc7956e79d6e3790ba18c8b1c2eec241c62c54382a74c11a701",
+  "schedule.py": "5aa6e1ac2c62781a076c964dba145c42770ab1dc16d1e3723379b0d6520e002e",
+  "scheduleaudit.py": "0f7c2bbe5984b951ad1c8bf9fe16e47b709d1da86db5843f5f6ac36da84f5e5a",
+  "risk.py": "4512b3487d54e2cbf5cf6a7fdea0c1c26b2b1cfba9c70770a23240c8813871ec",
+  "test_schedule.py": "abaa6357432a321ecee7bb3068dba18fdb9441dc2a202d72de944b25659ab4af"
+}

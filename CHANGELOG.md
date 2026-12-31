@@ -1,9 +1,15 @@
 # Changelog
 
-All notable changes to ADL Lite are documented in this file.
+Research snapshots use [dated records](VERSIONS.md). Package entries below track ADL Lite.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## Research snapshot · 2026-12-31
+
+- Added [English](README.md) and [Chinese](README.zh-CN.md) project guides, a [research index](research/README.md) and five summary checks across seven tables.
+- Published the [state discovery replay](research/state-discovery/README.md) and linked the [ef31f79 handover snapshot](https://github.com/sunnyang1/Relay/tree/ef31f79966a1088c0c85647ace0a621e08bcf1bc). The former rebuilds observations from seeds. The latter includes Python implementation experiments on its own branch.
+- Linked [the kernel at dab350f](https://github.com/sunnyang1/agentrsi-core/tree/dab350f6294960521fd5efd0561ef27ba495135e) and retained the [framework guide](FIDES.md). No Python or Rust package version changed.
 
 ## [Unreleased]
 

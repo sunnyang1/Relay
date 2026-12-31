@@ -1,0 +1,98 @@
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.461s
+
+OK
+primary 64/448 in 5.41s
+primary 128/448 in 9.84s
+primary 192/448 in 14.19s
+primary 256/448 in 18.40s
+primary 320/448 in 22.41s
+primary 384/448 in 26.20s
+primary 448/448 in 30.45s
+Uncompressed observations and scores match.
+primary.jsonl.gz 952a49cfb577d8b0ed54a8c340a58a7337a700203fe8517ede32ec3955b4fcc9
+replica 64/448 in 4.85s
+replica 128/448 in 8.75s
+replica 192/448 in 12.86s
+replica 256/448 in 17.11s
+replica 320/448 in 21.45s
+replica 384/448 in 25.62s
+replica 448/448 in 29.87s
+Uncompressed observations and scores match.
+replica.jsonl.gz 77b2b2c4e727061198b9fdc525a9a0c660ad5c7212b994665c949bf99f002e3f
+Reproduced both ledgers and statistics
+switch1 5.54 {'paired': True, 'exact': True, 'stable': True, 'noise': True, 'gain': True}
+stable 4 0 0
+noise 63 0 0
+gain 49 0 0
+split 114 96 88
+[{'control': 'old', 'metric': 'mse', 'gain': 0.28559293661068924, 'lower': 0.22480399289808836, 'pass': True}, {'control': 'old', 'metric': 'regret', 'gain': 0.12440660264756945, 'lower': 0.08596013387044271, 'pass': True}, {'control': 'fixed', 'metric': 'mse', 'gain': 0.22437369842823535, 'lower': 0.16388787135036761, 'pass': True}, {'control': 'fixed', 'metric': 'regret', 'gain': 0.0858951144748264, 'lower': 0.038572319878472226, 'pass': True}, {'control': 'random', 'metric': 'exact', 'gain': 0.578125, 'lower': 0.4765625, 'pass': True}]
+Reproduced both ledgers and statistics
+switch2 5.85 {'paired': True, 'exact': True, 'stable': True, 'noise': True, 'gain': True}
+stable 3 0 0
+noise 61 0 0
+gain 61 0 0
+split 115 99 87
+[{'control': 'old', 'metric': 'mse', 'gain': 0.28597481554164905, 'lower': 0.23344197252144452, 'pass': True}, {'control': 'old', 'metric': 'regret', 'gain': 0.15516577826605904, 'lower': 0.10738449944390191, 'pass': True}, {'control': 'fixed', 'metric': 'mse', 'gain': 0.24714365201263513, 'lower': 0.19190725583875506, 'pass': True}, {'control': 'fixed', 'metric': 'regret', 'gain': 0.11839463975694445, 'lower': 0.0780500708685981, 'pass': True}, {'control': 'random', 'metric': 'exact', 'gain': 0.5625, 'lower': 0.4609375, 'pass': True}]
+verified choice1
+choice1 96 0 12
+direct 104 92 12 0.12105 0.05665 [0.0, 0.0]
+eligible 102 92 10 0.12327 0.05535 [-0.046875, 0.015625]
+spread 98 92 6 0.10907 0.04945 [-0.0859375, -0.015625]
+random 13 12 1 0.39197 0.18744 [-0.1328125, -0.0390625]
+verified choice2
+choice2 94 0 15
+direct 102 91 11 0.09127 0.0458 [0.0, 0.0]
+eligible 104 91 13 0.09508 0.0452 [-0.015625, 0.046875]
+spread 99 91 8 0.09475 0.04427 [-0.0546875, 0.0]
+random 19 17 2 0.2968 0.14702 [-0.125, -0.0234375]
+online1 stable alarms 0 correct 0 pass True
+online1 noise alarms 0 correct 0 pass True
+online1 gain alarms 0 correct 0 pass True
+online1 split alarms 128 correct 128 pass True
+online1 jump alarms 128 correct 128 pass True
+online2 stable alarms 0 correct 0 pass True
+online2 noise alarms 0 correct 0 pass True
+online2 gain alarms 0 correct 0 pass True
+online2 split alarms 128 correct 128 pass True
+online2 jump alarms 128 correct 128 pass True
+schedule1 {'hits': 122, 'n': 128, 'fraction': 0.953125, 'low': 0.9015024775490568, 'high': 0.9783421558280763} {'cycle': {'gain': 0.953125, 'lower': 0.9140625}, 'block': {'gain': 0.6875, 'lower': 0.6015625}} True
+schedule2 {'hits': 122, 'n': 128, 'fraction': 0.953125, 'low': 0.9015024775490568, 'high': 0.9783421558280763} {'cycle': {'gain': 0.953125, 'lower': 0.9140625}, 'block': {'gain': 0.671875, 'lower': 0.5859375}} True
+primary {'paired': True, 'recovery': True, 'flat': True, 'drift': True} 0.08250409114507982
+main 187 / 192 0.0082 0.0
+n2 63 / 64 0.0032 0.0
+n3 63 / 64 0.00597 0.0
+n4 61 / 64 0.01543 0.0
+flat 95 / 96 0.00241 0.0
+drift 96 / 96 0.00195 0.0
+n5 27 / 32 0.08187 0.04969
+n6 21 / 32 0.14494 0.05108
+external 48 / 64 0.1134 0.05038
+replica {'paired': True, 'recovery': True, 'flat': True, 'drift': True} 0.07082739465030624
+main 188 / 192 0.0065 0.00028
+n2 63 / 64 0.00256 0.0
+n3 61 / 64 0.01017 0.00084
+n4 64 / 64 0.00676 0.0
+flat 96 / 96 0.00147 0.0
+drift 96 / 96 0.00306 0.0
+n5 26 / 32 0.08375 0.0249
+n6 17 / 32 0.19479 0.10135
+external 43 / 64 0.13927 0.06312
+{'primary': {'snapshots': 2240, 'witnesses': 6578, 'exact_main': 187, 'csv_lines': 13888, 'hard_pairs': 20, 'both_right': 20}, 'replica': {'snapshots': 2240, 'witnesses': 5918, 'exact_main': 188, 'csv_lines': 13888, 'hard_pairs': 15, 'both_right': 15}}
+switch1 {'recovered': 88, 'approved_wrong': 8, 'correct_local_in_wrong': 8, 'unneeded_approvals': 0}
+switch2 {'recovered': 87, 'approved_wrong': 12, 'correct_local_in_wrong': 12, 'unneeded_approvals': 0}
+choice1 correct proposals 96
+choice2 correct proposals 94
+replayed parser outputs and predictions
+before 130944 130944 1 [[0, 0]] {'learned': {'errors': 0, 'first': None}, 'one_sweep': {'errors': 0, 'first': None}, 'fixed': {'errors': 0, 'first': None}, 'suffix': {'errors': 0, 'first': None}, 'perfect': {'errors': 0, 'first': None}}
+evidence []
+after 130944 67056 5 [[1, 2], [3, 1], [2, 2], [1, 4], [4, 4]] {'learned': {'errors': 0, 'first': None}, 'one_sweep': {'errors': 0, 'first': None}, 'fixed': {'errors': 20240, 'first': 'AAAABBA'}, 'suffix': {'errors': 64746, 'first': 'AAAAAAA'}, 'perfect': {'errors': 0, 'first': None}, 'old': {'errors': 63888, 'first': 'AAAAAAA'}}
+evidence [{'left': '', 'right': 'A', 'suffix': '', 'outputs': [1, -1]}, {'left': '', 'right': 'B', 'suffix': 'A', 'outputs': [-1, 1]}, {'left': 'A', 'right': 'B', 'suffix': '', 'outputs': [-1, 1]}, {'left': '', 'right': 'AA', 'suffix': 'B', 'outputs': [1, -1]}, {'left': 'A', 'right': 'AA', 'suffix': '', 'outputs': [-1, 1]}, {'left': 'B', 'right': 'AA', 'suffix': 'A', 'outputs': [1, -1]}, {'left': '', 'right': 'AAB', 'suffix': '', 'outputs': [1, -1]}, {'left': 'A', 'right': 'AAB', 'suffix': 'A', 'outputs': [1, -1]}, {'left': 'B', 'right': 'AAB', 'suffix': '', 'outputs': [1, -1]}, {'left': 'AA', 'right': 'AAB', 'suffix': '', 'outputs': [1, -1]}]
+default 1 1 28 13 0 [142, 142]
+10453 32 32 3200 1568 0 [42, 74]
+90347 32 32 3200 1568 0 [42, 74]
+default 131072 [[0, 1], [0, 1], [1, 1], [1, 0], [0, 0]]
+Replayed 1,280 monitoring branches, 512 random controls and 2,304 schedules.
+Within 1000 readings: {'cycle': 0, 'block': 70, 'active': 244}
+All requested checks passed.

@@ -1,0 +1,354 @@
+{
+  "fixed_monitor_risk": {
+    "surviving": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536,
+      131070,
+      262140,
+      524278,
+      1048556,
+      2097078,
+      4194156,
+      8388306,
+      16776580,
+      33553148,
+      67105880,
+      134211760,
+      268422974,
+      536845632,
+      1073687118,
+      2147373446,
+      4294744234,
+      8589483582,
+      17178960952,
+      34357870022,
+      68715728858,
+      137431425030,
+      274862751312,
+      549725016200,
+      1099449760222,
+      2198899106462,
+      4397797292622,
+      8795593452122,
+      17591180581350,
+      35182357671612,
+      70364704957584,
+      140729387190546,
+      281458740067104,
+      562917413391524,
+      1125834762466426,
+      2251669293835774,
+      4503338268866236,
+      9006675461643058,
+      18013349687531296,
+      36026696498560676,
+      72053387450952146,
+      144106771562137670,
+      288213526000198114,
+      576427033536007278,
+      1152854021951533496
+    ],
+    "alarm_probability": 0.004380396921227597
+  },
+  "online": {
+    "split": {
+      "n": 256,
+      "mean_total": 4800.31640625,
+      "mean_repair": 450.11328125,
+      "correct": 256,
+      "median_delay_on_success": 1494.0,
+      "median_readings_on_success": 3430.5,
+      "by": {
+        "413": 0,
+        "600": 0,
+        "1000": 0,
+        "2000": 0,
+        "3000": 65,
+        "4000": 211,
+        "5000": 251,
+        "7000": 256
+      },
+      "active_misses": []
+    },
+    "jump": {
+      "n": 256,
+      "mean_total": 4111.8359375,
+      "mean_repair": 475.640625,
+      "correct": 256,
+      "median_delay_on_success": 1149.5,
+      "median_readings_on_success": 2784.0,
+      "by": {
+        "413": 0,
+        "600": 0,
+        "1000": 0,
+        "2000": 11,
+        "3000": 169,
+        "4000": 255,
+        "5000": 256,
+        "7000": 256
+      },
+      "active_misses": []
+    }
+  },
+  "gain_regret": 0.19266817304823133,
+  "schedule": {
+    "split": {
+      "cycle": {
+        "n": 256,
+        "mean_total": 4706.625,
+        "mean_repair": 449.7890625,
+        "correct": 255,
+        "median_delay_on_success": 1434,
+        "median_readings_on_success": 3331,
+        "by": {
+          "413": 0,
+          "600": 0,
+          "1000": 0,
+          "2000": 5,
+          "3000": 81,
+          "4000": 206,
+          "5000": 248,
+          "7000": 255
+        },
+        "active_misses": []
+      },
+      "block": {
+        "n": 256,
+        "mean_total": 3443.234375,
+        "mean_repair": 446.5546875,
+        "correct": 253,
+        "median_delay_on_success": 729,
+        "median_readings_on_success": 1919,
+        "by": {
+          "413": 0,
+          "600": 29,
+          "1000": 70,
+          "2000": 136,
+          "3000": 190,
+          "4000": 218,
+          "5000": 250,
+          "7000": 252
+        },
+        "active_misses": []
+      },
+      "active": {
+        "n": 256,
+        "mean_total": 2009.140625,
+        "mean_repair": 450.8359375,
+        "correct": 255,
+        "median_delay_on_success": 111,
+        "median_readings_on_success": 677,
+        "by": {
+          "413": 0,
+          "600": 82,
+          "1000": 244,
+          "2000": 255,
+          "3000": 255,
+          "4000": 255,
+          "5000": 255,
+          "7000": 255
+        },
+        "active_misses": [
+          {
+            "batch": 1,
+            "id": 22,
+            "before": 718,
+            "alarm": 1012,
+            "reads_after_change": 1020,
+            "repair": 432,
+            "action": "revised",
+            "contradicted_signs": {}
+          },
+          {
+            "batch": 1,
+            "id": 30,
+            "before": 323,
+            "alarm": 626,
+            "reads_after_change": 1043,
+            "repair": 437,
+            "action": "revised",
+            "contradicted_signs": {}
+          },
+          {
+            "batch": 1,
+            "id": 34,
+            "before": 542,
+            "alarm": 1213,
+            "reads_after_change": 1764,
+            "repair": 422,
+            "action": "revised",
+            "contradicted_signs": {}
+          },
+          {
+            "batch": 1,
+            "id": 71,
+            "before": 271,
+            "alarm": 758,
+            "reads_after_change": 1424,
+            "repair": 450,
+            "action": "revised",
+            "contradicted_signs": {}
+          },
+          {
+            "batch": 1,
+            "id": 85,
+            "before": 834,
+            "alarm": 1319,
+            "reads_after_change": 1398,
+            "repair": 428,
+            "action": "revised",
+            "contradicted_signs": {}
+          },
+          {
+            "batch": 1,
+            "id": 118,
+            "before": 228,
+            "alarm": 879,
+            "reads_after_change": 1763,
+            "repair": 461,
+            "action": "revised",
+            "contradicted_signs": {}
+          },
+          {
+            "batch": 2,
+            "id": 11,
+            "before": 848,
+            "alarm": 1150,
+            "reads_after_change": 1029,
+            "repair": 425,
+            "action": "revised",
+            "contradicted_signs": {}
+          },
+          {
+            "batch": 2,
+            "id": 21,
+            "before": 261,
+            "alarm": 733,
+            "reads_after_change": 1402,
+            "repair": 458,
+            "action": "revised",
+            "contradicted_signs": {}
+          },
+          {
+            "batch": 2,
+            "id": 31,
+            "before": 925,
+            "alarm": 1245,
+            "reads_after_change": 1098,
+            "repair": 458,
+            "action": "revised",
+            "contradicted_signs": {}
+          },
+          {
+            "batch": 2,
+            "id": 97,
+            "before": 1016,
+            "alarm": 1363,
+            "reads_after_change": 1142,
+            "repair": 448,
+            "action": "revised",
+            "contradicted_signs": {}
+          },
+          {
+            "batch": 2,
+            "id": 110,
+            "before": 546,
+            "alarm": 654,
+            "reads_after_change": 595,
+            "repair": 379,
+            "action": "state limit",
+            "contradicted_signs": {
+              "ABBAAB": {
+                "truth": 1,
+                "log_ratio": -12.36800493902996
+              }
+            }
+          },
+          {
+            "batch": 2,
+            "id": 113,
+            "before": 305,
+            "alarm": 676,
+            "reads_after_change": 1206,
+            "repair": 464,
+            "action": "revised",
+            "contradicted_signs": {}
+          }
+        ]
+      }
+    },
+    "jump": {
+      "cycle": {
+        "n": 256,
+        "mean_total": 4055.47265625,
+        "mean_repair": 481.01171875,
+        "correct": 256,
+        "median_delay_on_success": 1126.0,
+        "median_readings_on_success": 2710.0,
+        "by": {
+          "413": 0,
+          "600": 0,
+          "1000": 0,
+          "2000": 11,
+          "3000": 184,
+          "4000": 255,
+          "5000": 256,
+          "7000": 256
+        },
+        "active_misses": []
+      },
+      "block": {
+        "n": 256,
+        "mean_total": 2082.1953125,
+        "mean_repair": 474.1640625,
+        "correct": 255,
+        "median_delay_on_success": 83,
+        "median_readings_on_success": 646,
+        "by": {
+          "413": 0,
+          "600": 101,
+          "1000": 211,
+          "2000": 247,
+          "3000": 253,
+          "4000": 255,
+          "5000": 255,
+          "7000": 255
+        },
+        "active_misses": []
+      },
+      "active": {
+        "n": 256,
+        "mean_total": 1857.43359375,
+        "mean_repair": 479.12890625,
+        "correct": 256,
+        "median_delay_on_success": 32.0,
+        "median_readings_on_success": 550.5,
+        "by": {
+          "413": 0,
+          "600": 192,
+          "1000": 256,
+          "2000": 256,
+          "3000": 256,
+          "4000": 256,
+          "5000": 256,
+          "7000": 256
+        },
+        "active_misses": []
+      }
+    }
+  }
+}

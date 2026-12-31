@@ -1,9 +1,10 @@
-# Contributing to ADL Lite
+# Contributing to Relay
 
-Thanks for your interest in ADL Lite! This project is an open, event-first
-capability registry for LLM agent ecosystems. Contributions of all kinds are
-welcome: code, docs, ontology predicates, experiments, formal specs, and
-well-written issues.
+[Project map](docs/PROJECTS.md) · [Version policy](VERSIONS.md) · [Research](research/README.md)
+
+For a study, state the question and baseline, record what was known at decision time and include a small check that others can run. Report null results and where the comparison breaks down. Keep personal data, keys, private cases and unlicensed inputs outside Git. Provide source references and reconstruction steps where inputs must be obtained separately.
+
+For framework changes, follow the ADL Lite guide below.
 
 By contributing, you agree that your work is licensed under the
 [MIT License](LICENSE).

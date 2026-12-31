@@ -1,0 +1,241 @@
+{
+  "results": {
+    "stable": {
+      "cycle": {
+        "alert": {
+          "hits": 0,
+          "n": 128,
+          "fraction": 0.0,
+          "low": 0.0,
+          "high": 0.029136956273508416
+        },
+        "timely": 0,
+        "all_revisions": 0,
+        "wrong": 0,
+        "correct": 0,
+        "by_limit": {
+          "413": 0,
+          "600": 0,
+          "1000": 0,
+          "3000": 0
+        },
+        "mean_total": 9000,
+        "mean_repair": 0,
+        "median_delay": null,
+        "median_cost": null
+      },
+      "block": {
+        "alert": {
+          "hits": 0,
+          "n": 128,
+          "fraction": 0.0,
+          "low": 0.0,
+          "high": 0.029136956273508416
+        },
+        "timely": 0,
+        "all_revisions": 0,
+        "wrong": 0,
+        "correct": 0,
+        "by_limit": {
+          "413": 0,
+          "600": 0,
+          "1000": 0,
+          "3000": 0
+        },
+        "mean_total": 9000,
+        "mean_repair": 0,
+        "median_delay": null,
+        "median_cost": null
+      },
+      "active": {
+        "alert": {
+          "hits": 0,
+          "n": 128,
+          "fraction": 0.0,
+          "low": 0.0,
+          "high": 0.029136956273508416
+        },
+        "timely": 0,
+        "all_revisions": 0,
+        "wrong": 0,
+        "correct": 0,
+        "by_limit": {
+          "413": 0,
+          "600": 0,
+          "1000": 0,
+          "3000": 0
+        },
+        "mean_total": 9000,
+        "mean_repair": 0,
+        "median_delay": null,
+        "median_cost": null
+      }
+    },
+    "split": {
+      "cycle": {
+        "alert": {
+          "hits": 128,
+          "n": 128,
+          "fraction": 1.0,
+          "low": 0.9708630437264916,
+          "high": 1.0
+        },
+        "timely": 128,
+        "all_revisions": 127,
+        "wrong": 0,
+        "correct": 127,
+        "by_limit": {
+          "413": 0,
+          "600": 0,
+          "1000": 0,
+          "3000": 43
+        },
+        "mean_total": 4718.7421875,
+        "mean_repair": 448.9765625,
+        "median_delay": 1445.0,
+        "median_cost": 3341
+      },
+      "block": {
+        "alert": {
+          "hits": 127,
+          "n": 128,
+          "fraction": 0.9921875,
+          "low": 0.9570737405611394,
+          "high": 0.9986195681071257
+        },
+        "timely": 127,
+        "all_revisions": 126,
+        "wrong": 0,
+        "correct": 126,
+        "by_limit": {
+          "413": 0,
+          "600": 12,
+          "1000": 36,
+          "3000": 94
+        },
+        "mean_total": 3496.5546875,
+        "mean_repair": 445.5234375,
+        "median_delay": 690,
+        "median_cost": 1800.5
+      },
+      "active": {
+        "alert": {
+          "hits": 128,
+          "n": 128,
+          "fraction": 1.0,
+          "low": 0.9708630437264916,
+          "high": 1.0
+        },
+        "timely": 128,
+        "all_revisions": 127,
+        "wrong": 0,
+        "correct": 127,
+        "by_limit": {
+          "413": 0,
+          "600": 39,
+          "1000": 122,
+          "3000": 127
+        },
+        "mean_total": 2034.4453125,
+        "mean_repair": 448.5859375,
+        "median_delay": 122.0,
+        "median_cost": 701
+      }
+    },
+    "jump": {
+      "cycle": {
+        "alert": {
+          "hits": 128,
+          "n": 128,
+          "fraction": 1.0,
+          "low": 0.9708630437264916,
+          "high": 1.0
+        },
+        "timely": 128,
+        "all_revisions": 128,
+        "wrong": 0,
+        "correct": 128,
+        "by_limit": {
+          "413": 0,
+          "600": 0,
+          "1000": 0,
+          "3000": 91
+        },
+        "mean_total": 4100.4609375,
+        "mean_repair": 481.6640625,
+        "median_delay": 1143.5,
+        "median_cost": 2772.0
+      },
+      "block": {
+        "alert": {
+          "hits": 128,
+          "n": 128,
+          "fraction": 1.0,
+          "low": 0.9708630437264916,
+          "high": 1.0
+        },
+        "timely": 128,
+        "all_revisions": 128,
+        "wrong": 0,
+        "correct": 128,
+        "by_limit": {
+          "413": 0,
+          "600": 62,
+          "1000": 110,
+          "3000": 127
+        },
+        "mean_total": 2073.3515625,
+        "mean_repair": 476.3828125,
+        "median_delay": 64.0,
+        "median_cost": 611.0
+      },
+      "active": {
+        "alert": {
+          "hits": 128,
+          "n": 128,
+          "fraction": 1.0,
+          "low": 0.9708630437264916,
+          "high": 1.0
+        },
+        "timely": 128,
+        "all_revisions": 128,
+        "wrong": 0,
+        "correct": 128,
+        "by_limit": {
+          "413": 0,
+          "600": 98,
+          "1000": 128,
+          "3000": 128
+        },
+        "mean_total": 1873.9140625,
+        "mean_repair": 479.3046875,
+        "median_delay": 32.0,
+        "median_cost": 555.5
+      }
+    }
+  },
+  "split_1000": {
+    "hits": 122,
+    "n": 128,
+    "fraction": 0.953125,
+    "low": 0.9015024775490568,
+    "high": 0.9783421558280763
+  },
+  "paired": {
+    "cycle": {
+      "gain": 0.953125,
+      "lower": 0.9140625
+    },
+    "block": {
+      "gain": 0.671875,
+      "lower": 0.5859375
+    }
+  },
+  "pass": true,
+  "audit": {
+    "streams": 1152,
+    "compared": 2721090,
+    "repaired": 764
+  },
+  "digest": "788f6283bc770a314f57798c1e9164315d2e4ccb6f3eb3de16eb21a70b86ec39"
+}

@@ -1,0 +1,31 @@
+{
+  "cap": 131072,
+  "minimum_distinguishable_prefixes": 131074,
+  "examples": {
+    "plain_at": {
+      "size": 131072,
+      "prediction": 1,
+      "observed": 1
+    },
+    "plain_above": {
+      "size": 131073,
+      "prediction": 1,
+      "observed": -1
+    },
+    "quoted_at": {
+      "size": 131074,
+      "prediction": 1,
+      "observed": 1
+    },
+    "escaped_at": {
+      "size": 262146,
+      "prediction": 1,
+      "observed": 1
+    },
+    "escaped_above": {
+      "size": 262148,
+      "prediction": 1,
+      "observed": -1
+    }
+  }
+}

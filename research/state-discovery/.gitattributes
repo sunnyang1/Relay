@@ -1,0 +1,3 @@
+# Frozen protocols and scripts are compared byte for byte during replay.
+* -text
+evidence/* -text

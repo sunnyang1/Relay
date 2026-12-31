@@ -1,0 +1,18 @@
+{
+  "primary": {
+    "snapshots": 2240,
+    "witnesses": 6578,
+    "exact_main": 187,
+    "csv_lines": 13888,
+    "hard_pairs": 20,
+    "both_right": 20
+  },
+  "replica": {
+    "snapshots": 2240,
+    "witnesses": 5918,
+    "exact_main": 188,
+    "csv_lines": 13888,
+    "hard_pairs": 15,
+    "both_right": 15
+  }
+}

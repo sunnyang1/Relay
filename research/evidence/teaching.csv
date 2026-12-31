@@ -1,0 +1,9 @@
+base,seed,arm,assisted_all_both,assisted_swap_both,plain_exact
+qwen,921011,ordered,0.0,0.0,0.0
+qwen,921011,varied,1.0,1.0,0.0
+qwen,921037,ordered,0.0,0.0,0.0
+qwen,921037,varied,0.625,0.625,0.0
+pythia,921011,ordered,0.0,0.0,0.015625
+pythia,921011,varied,0.0,0.0,0.0
+pythia,921037,ordered,0.0,0.0,0.015625
+pythia,921037,varied,0.0,0.0,0.0

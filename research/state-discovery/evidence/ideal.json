@@ -1,0 +1,26 @@
+[
+  {
+    "states": 1,
+    "graphs": 1,
+    "minimal": 2,
+    "recovered": 2
+  },
+  {
+    "states": 2,
+    "graphs": 12,
+    "minimal": 24,
+    "recovered": 24
+  },
+  {
+    "states": 3,
+    "graphs": 216,
+    "minimal": 1028,
+    "recovered": 1028
+  },
+  {
+    "states": 4,
+    "graphs": 5248,
+    "minimal": 56014,
+    "recovered": 56014
+  }
+]
